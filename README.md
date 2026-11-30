@@ -810,3 +810,15 @@ HSEMHS is released under the [MIT License](LICENSE). The licence covers the code
 Wittmann EOS code in `wittman-eos/` is third-party, keeps its own terms (not recorded in the repository), and is not
 relicensed by it. The Poisson approach follows the FIRTEZ-dz inversion code
 (Borrero et al.); Bifrost data: simulation en024048_hion.
+
+## Recorded column-HSE tangent
+
+The embedded API exports `tangent_embedded!(workspace, lnT_direction; Bx, By, Bz)` for
+recorded `column_hse_ltau` and `column_hse_logm` solves. It differentiates the recorded
+Heun integration, thermodynamic closure, pressure alignment and height gauge. Magnetic
+keyword arguments are field directions; omitted directions are zero. Branch and substep
+choices follow the recorded primal solve. Native-z column HSE and Poisson MHS tangents
+are not supported by this API.
+
+Forward/reverse product checks cover all returned thermodynamic/geometry fields,
+with and without pressure alignment, in serial and across MPI column slabs.
