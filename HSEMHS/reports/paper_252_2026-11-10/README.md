@@ -11,7 +11,7 @@ sat on the τ scale of the mirrored column (18 % rms in T at τ = 1 against a co
 
 ## Inputs (`IO/tau252`, builders in `HSEMHS/scripts/inputs/`)
 
-All on the grid of the MULTI3D run `/mn/stornext/d9/data/harshm/bifrost_data/en024048_hion/385` (`mesh`, `atm3d`; `H/tau500`
+All on the grid of the MULTI3D run `/mn/stornext/d9/data/harshm/data/bifrost_data/en024048_hion/385` (`mesh`, `atm3d`; `H/tau500`
 at μ = 1): 252² columns (95.24 km) and the snapshot's top 467 levels (14.37 … −1.02 Mm). The run's columns are found by
 matching atm3d's T against the netCDF (exactly one 2-fold subsampling, among offsets, flips and a swap, agrees to 1e-5):
 run column (i, j) = netCDF (x = 2i, y = 2(251 − j) + 1), 0-based; arrays are written with x, y increasing. T from atm3d;

@@ -201,7 +201,7 @@ a cluster directory; after a fresh clone you must supply the input cubes and bui
 
 **τ-grid inputs** (10 Nov 2026). Every τ input is built by `make_tau_input.jl` together with its truth (`tau252/truth_*.h5`:
 the snapshot's z, ln P, ln ρ, T on the same levels and rays), on the 252² columns and top 467 levels of the MULTI3D run
-`/mn/stornext/d9/data/harshm/bifrost_data/en024048_hion/385` (`mesh`, `atm3d`; `H/tau500`). The run's columns are registered
+`/mn/stornext/d9/data/harshm/data/bifrost_data/en024048_hion/385` (`mesh`, `atm3d`; `H/tau500`). The run's columns are registered
 against the netCDF by matching T (exactly one 2-fold subsampling, with flips or a swap, must agree to 1e-5; found: run
 column (i, j) = netCDF (x = 2i, y = 2(251 − j) + 1)), and B, P, ρ are taken from the netCDF there. The former
 `input-mhs-ltau.nc` was interpolated on an x/y-swapped MULTI3D τ (18 % rms error of T at τ = 1) and has been deleted, with
@@ -380,7 +380,7 @@ on it.
   * An independent re-implementation of the inclined method reproduced τ to 4e-13 and z(τ = 1) to 1e-10 m.
   * z(τ = 1) median: 63.5 km (μ = 1), 103.1 km (0.5 plane-parallel), 103.3 km (0.5 inclined); std 37.6, 35.0, 31.3 km.
   * Report: `HSEMHS/reports/viewing_z_2026-11-02/`; outputs in
-    `/mn/stornext/d9/data/harshm/hsemhs_data/out/viewing_z_2026-11-02/`; check script `HSEMHS/scripts/viewing/check_zview.py`.
+    `/mn/stornext/d9/data/harshm/data/hsemhs/out/viewing_z_2026-11-02/`; check script `HSEMHS/scripts/viewing/check_zview.py`.
 
 **τ-grid input contract (μ < 1; the column-mass modes the same, with log₁₀ m_LOS).** One line of sight per pixel: T and B on a common log₁₀ τ_LOS axis (what an inversion of
 off-centre Stokes profiles returns), on a **regular, deprojected footprint grid** in the local solar frame (x, y in metres;
@@ -645,7 +645,7 @@ groups over hyades nodes (about 8 minutes for all of them).
 ## Measured performance
 
 Not fresh validation: timings of single runs, with their code state. Logs are on hyades in
-`/mn/stornext/d9/data/harshm/hsemhs_data/out/modes/` (`<mode>.log`, `run_all.sh`) and
+`/mn/stornext/d9/data/harshm/data/hsemhs/out/modes/` (`<mode>.log`, `run_all.sh`) and
 `…/out/modes_test/`. Multi-node runs used 4 nodes (hyades4, 5, 15, 21), 8 ranks × 32 threads.
 
 | Date / commit | Mode | Input | Layout | Wall | Termination |
@@ -665,7 +665,7 @@ The table above predates the viewing angle and the qualified stop rule; current 
 Branch `solver-time`; full Bifrost cube 504² × 95 (`out/view/input_mu*_az*.nc`), vertical-depth cut −4, vertical
 balance, 25 steps, gn_tol 1e-3, D2 benchmark settings; production CLI; one hyades node, 3 ranks × 32 threads; time =
 process wall time; memory = peak per rank. Details: `design/tau/SOLVER_TIME_DESIGN.md` §6.14; scripts
-`HSEMHS/scripts/delivery/`; logs on hyades in `/mn/stornext/d9/data/harshm/hsemhs_data/out/delivery/`.
+`HSEMHS/scripts/delivery/`; logs on hyades in `/mn/stornext/d9/data/harshm/data/hsemhs/out/delivery/`.
 
 | case | precond | status (stop) | Φ/Φ₀ | time | memory |
 |---|---|---|---|---|---|

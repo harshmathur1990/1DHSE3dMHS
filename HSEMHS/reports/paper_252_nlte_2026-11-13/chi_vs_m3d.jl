@@ -1,6 +1,6 @@
 # χ500 of the LTE and NLTE tables at the cells of snapshot 385 against Multi3D's (dτ500/dz), subsample of columns.
 using HSEMHS, HDF5, Statistics; const H = HSEMHS
-S = "/mn/stornext/d21/RoCS/matsc/3d/run/en024048_hion"; M = "/mn/stornext/d9/data/harshm/bifrost_data/en024048_hion/385"
+S = "/mn/stornext/d21/RoCS/matsc/3d/run/en024048_hion"; M = "/mn/stornext/d9/data/harshm/data/bifrost_data/en024048_hion/385"
 nx = ny = 252; nz = 467; sh = (504, 504, 496)
 function rd(fn, v, shape)
     c = prod(shape); a = Vector{Float32}(undef, c)
