@@ -1,11 +1,11 @@
-# mhs-poisson-ltau on halpha_output/input-mhs-ltau.nc, mu = 0.5, true 3-D (inclined) geometry, azimuth 0
+# mhs-poisson-ltau on data/halpha_output/input-mhs-ltau.nc, mu = 0.5, true 3-D (inclined) geometry, azimuth 0
 [run]
 mode = "mhs-poisson-ltau"
 output = "out/modes/halpha_mu05_inclined.h5"
 overwrite = true
 
 [input]
-file = "/mn/stornext/d9/data/harshm/halpha_output/input-mhs-ltau.nc"
+file = "/mn/stornext/d9/data/harshm/data/halpha_output/input-mhs-ltau.nc"
 
 [physics]
 g = 274.0

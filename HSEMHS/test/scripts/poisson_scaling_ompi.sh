@@ -1,11 +1,11 @@
 #!/bin/bash
 # Multi-node strong scaling of poisson_scaling.jl over InfiniBand: OpenMPI 5.0.8 built against the nodes' UCX
 # (~/packages/openmpi-5.0.8-ucx, no hcoll) and a Julia environment whose MPI.jl uses it (MPIPreferences system binary,
-# ENV JENV, default /mn/stornext/d9/data/harshm/hsemhs_env_ompi, which develops this checkout). One rank per NUMA domain
+# ENV JENV, default /mn/stornext/d9/data/harshm/code_experiments/hsemhs-env-ompi, which develops this checkout). One rank per NUMA domain
 # (numa_bind.sh). poisson_scaling_ompi.sh RANKS_PER_NODE THREADS host1 host2 ...  (ENV MODE, STEPS, POLISH, ADJ, PROFILE
 # passed through). Each host needs /tmp/julia-1.12.3.
 source ~/loadgcc.sh >/dev/null 2>&1
-P=${OMPI:-$HOME/packages/openmpi-5.0.8-ucx}; JENV=${JENV:-/mn/stornext/d9/data/harshm/hsemhs_env_ompi}
+P=${OMPI:-$HOME/packages/openmpi-5.0.8-ucx}; JENV=${JENV:-/mn/stornext/d9/data/harshm/code_experiments/hsemhs-env-ompi}
 export PATH=$P/bin:$PATH LD_LIBRARY_PATH=$P/lib        # not loadgcc's OpenMPI 5.0.5 (its libprrte, its libhcoll)
 J=/tmp/julia-1.12.3/bin/julia; PPN=$1; T=$2; shift 2
 cd "$(dirname "$0")/../.."

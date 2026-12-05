@@ -1,6 +1,6 @@
 # Viewing angle on a disk-centre τ cube: μ = 0.5 vs μ = 1 (2 Nov 2026)
 
-**Input:** `/mn/stornext/d9/data/harshm/halpha_output/input-mhs-ltau.nc`, 504 × 504 columns, dx = dy = 47.61 km,
+**Input:** `/mn/stornext/d9/data/harshm/data/halpha_output/input-mhs-ltau.nc`, 504 × 504 columns, dx = dy = 47.61 km,
 95 levels log₁₀ τ₅₀₀ = −8.0 … 1.4. T and B in K and T (|B_z| up to 0.21 T at τ = 1). There are no file attributes, so
 `physics.g = 274`.
 
@@ -153,7 +153,7 @@ In this folder:
 - `scripts/plot_T_planes.py`: the plane T maps;
 - `figs/`.
 
-Data (about 1.35 GB each) in `/mn/stornext/d9/data/harshm/hsemhs_data/out/mu_mismatch_2026-11-02/` (moved there from
+Data (about 1.35 GB each) in `/mn/stornext/d9/data/harshm/data/hsemhs/out/mu_mismatch_2026-11-02/` (moved there from
 `MHS_solvertime/HSEMHS/out/modes/` on 2 Nov 2026), with the full unfiltered run logs, launch scripts and host files in
 `logs/` (the stopped first try on `viewing-angle` in `logs/viewingangle_first_try/`) and the run TOMLs in `configs/`. On the cluster, `data/` in this folder links to them (not in git):
 

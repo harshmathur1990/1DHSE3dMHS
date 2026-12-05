@@ -1,6 +1,6 @@
 # χ500 of the NLTE model (direct, no table) at snapshot-385 cells against Multi3D, every 16th column.
 using HSEMHS, HDF5; const H = HSEMHS
-S = "/mn/stornext/d21/RoCS/matsc/3d/run/en024048_hion"; M = "/mn/stornext/d9/data/harshm/bifrost_data/en024048_hion/385"
+S = "/mn/stornext/d21/RoCS/matsc/3d/run/en024048_hion"; M = "/mn/stornext/d9/data/harshm/data/bifrost_data/en024048_hion/385"
 nx = ny = 252; nz = 467; sh = (504, 504, 496)
 rd(fn, v, shape) = (c = prod(shape); a = Vector{Float32}(undef, c); open(f -> (seek(f, v * c * 4); read!(f, a)), fn); reshape(a, shape))
 T = rd("$S/en024048_hion.hion_385.snap", 1, sh)[1:2:end, 1:2:end, 1:nz]

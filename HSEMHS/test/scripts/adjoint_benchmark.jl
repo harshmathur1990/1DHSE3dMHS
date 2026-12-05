@@ -21,7 +21,7 @@ function bench(name, mode, axis, lnT, B; column, poisson = nothing, kw = (;))
     H.free_embedded!(ws)
 end
 lt = collect(range(-8.0, 1.5; step = 0.1))
-falc = h5open("/mn/stornext/d9/data/harshm/ffnoml_data/models/zaug/ffnoinversion/en024048_hion_385_inv_halpha/data/initial_atmosphere.h5") do f
+falc = h5open("/mn/stornext/d9/data/harshm/data/ffnoml/models/zaug/ffnoinversion/en024048_hion_385_inv_halpha/data/initial_atmosphere.h5") do f
     permutedims(read(f["temperature"]), (3, 2, 1))                      # h5py (z, y, x) -> Julia (z, y, x)
 end
 lnT = log.(falc) .+ 0.05 .* smooth_field(MersenneTwister(1), length(lt), N, N)
