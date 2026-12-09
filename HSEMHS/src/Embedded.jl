@@ -13,7 +13,7 @@
 # Collective safety: every prepare and solve first runs its local checks (shapes, finiteness, options, files) inside
 # `try`, agrees on the outcome over an already valid communicator, and only then enters collective construction or a
 # solver; a failure on any rank becomes the same InvalidInput on every rank. Physics failures inside a solve (EOS
-# envelope, non-finite fields, folded heights, failed continuation) are returned in the status, identical on all ranks.
+# envelope, non-finite fields, folded or collapsed heights, failed continuation) are returned in the status, identical on all ranks.
 # This does not cover process death or failures inside MPI itself.
 
 using .Slab
@@ -88,6 +88,9 @@ Base.@kwdef struct PoissonTauOptions
     klow::Int = 8
     damping::Symbol = :reg            # :reg | :marquardt (block or hybrid only)
     qual_maxit::Int = 400             # CG budget of the stop qualification (stop = :gn)
+    horiz_weight::Float64 = 1.0       # factor on the horizontal weights wc of Φ (sensitivity tests; the regularisation E is unchanged)
+    lnp_bound::Float64 = 0.0          # > 0: every solved ln P kept within ± this of the start (diagnostic box; 0 = none)
+    cut_dlnp::Float64 = 0.0           # added to ln P of the start on the cut level and below (boundary-pressure sensitivity)
     polish::Int = 0                   # Newton steps (exact Hessian) after the solve, to the stationary point the adjoint differentiates
 end
 
@@ -230,6 +233,11 @@ function option_errors(o::PoissonTauOptions, lt::AbstractVector, mu = 1.0; cutna
     push_if!(e, o.precond in (:fourier, :block, :hybrid, :switch), "poisson precond must be :fourier, :block, :hybrid or :switch, got :$(o.precond)")
     push_if!(e, o.klow >= 0, "poisson klow must be ≥ 0")
     push_if!(e, o.qual_maxit >= 1, "poisson qual_maxit must be ≥ 1")
+    push_if!(e, isfinite(o.horiz_weight) && o.horiz_weight > 0, "poisson horiz_weight must be finite and > 0")
+    push_if!(e, o.horiz_weight == 1 || o.polish == 0, "poisson horiz_weight ≠ 1 is not implemented with polish > 0")
+    push_if!(e, isfinite(o.lnp_bound) && o.lnp_bound >= 0, "poisson lnp_bound must be finite and ≥ 0")
+    push_if!(e, isfinite(o.cut_dlnp), "poisson cut_dlnp must be finite")
+    push_if!(e, (o.lnp_bound == 0 && o.cut_dlnp == 0) || o.polish == 0, "poisson lnp_bound and cut_dlnp are not implemented with polish > 0")
     push_if!(e, o.polish >= 0, "poisson polish must be ≥ 0")
     push_if!(e, o.damping in (:reg, :marquardt), "poisson damping must be :reg or :marquardt, got :$(o.damping)")
     push_if!(e, o.damping != :marquardt || o.precond in (:block, :hybrid), "poisson damping = :marquardt needs precond :block or :hybrid")
@@ -288,7 +296,7 @@ Outcome of one embedded solve, identical on every rank.
 `valid` is true when the returned fields are physically usable: EOS clean, all finite, P, ρ, χ₅₀₀ > 0, heights strictly
 decreasing and τ strictly increasing down every column, and (Poisson z) the hydrostatic continuation above the cut
 succeeded. `reason` is the first failed check (:eos_out_of_envelope, :continuation_failed, :nonfinite, :nonpositive,
-:folded) or else the solver's stopping reason (:converged, :no_descent, :domain_limited (τ grid: status `stalled`), :max_steps, :unresolved (τ grid, stop = :gn: the
+:folded: heights rise or τ falls, :collapsed: equal heights of adjacent levels) or else the solver's stopping reason (:converged, :no_descent, :domain_limited (τ grid: status `stalled`), :max_steps, :unresolved (τ grid, stop = :gn: the
 stop qualification did not decide the threshold; status `stalled`, details in stats["stop_check"]); column modes:
 :converged). The
 Poisson stopping rule is on relative decreases of Φ, which does not prove stationarity: `gn_decrement` (the relative
@@ -657,6 +665,10 @@ function column_z!(ws::EmbeddedWorkspace, lT, st; rec = nothing)
     nchunk = min(ncol, 8 * Threads.nthreads())
     bar = Progress(ncol; desc = "Column HSE, height grid (this rank's columns) ", dt = 10, output = stdout,
                    enabled = ws.progress)
+    # compiled here rather than by the threads at once (see `hse_columns!`)
+    ncol > 0 && precompile(Core.kwcall, (typeof((tape = rec === nothing ? nothing : rec.rk4[1, 1],)), typeof(hse_column!),
+                                         Vector{Float64}, Vector{Float64}, typeof(@view(lT[:, 1, 1])), typeof(z),
+                                         typeof(ws.eos), typeof(o)))
     Threads.@threads :static for ch in 1:nchunk
         u = zeros(nk); m = zeros(nk); chi = zeros(nk); tau = zeros(nk)
         Pc = zeros(nk); rc = zeros(nk); nc = zeros(nk); sc = zeros(UInt8, nk)
@@ -816,7 +828,9 @@ function poisson_ltau!(ws::EmbeddedWorkspace, lT, bx, by, bz, st; warm = nothing
                                                         rms_atol = o.rms_atol, mu = ws.view.mu, slant = slant(ws.view),
                                                         lm = o.lm, forcing = o.forcing, cg_cap = o.cg_cap, eta_min = o.eta_min,
                                                         eta_max = o.eta_max, precond = o.precond, klow = o.klow, damping = o.damping,
-                                                        qual_maxit = o.qual_maxit, mass = mass_mode(ws.mode))
+                                                        qual_maxit = o.qual_maxit, horiz_weight = o.horiz_weight,
+                                                        lnp_bound = o.lnp_bound, cut_dlnp = o.cut_dlnp,
+                                                        mass = mass_mode(ws.mode))
     if info.reason == :eos_out_of_envelope
         fill!(res.eos_flags, EOS_OUT_OF_ENVELOPE)
         return fail!(st, :eos_out_of_envelope, 1, "the Poisson start state on the $(mass_mode(ws.mode) ? "mass" : "τ") grid lies outside the EOS table")
@@ -866,16 +880,23 @@ function check_fields!(ws::EmbeddedWorkspace, st)
     nnp = gcount(par, count(<=(0), res.Pgas) + count(<=(0), res.rho) + count(<=(0), res.chi500))
     nnp > 0 && return fail!(st, :nonpositive, nnp, "$nnp non-positive pressures, densities or opacities")
     nk, ny, nx = size(res.z)
-    nfold = 0
+    nfold = 0; ncoll = 0
     vertical_tau = !height_mode(ws.mode) || slant(ws.view) == (0.0, 0.0)  # inclined: τ_LOS need not grow down a grid column
+    # On the τ and mass axes z is integrated with steps of one sign (Eq. 1), so it cannot rise; a layer can still lose its
+    # thickness in Float64 when μτ Δln τ/χ falls below the round-off of z (an extreme ln P: χ, ρ orders of magnitude up).
+    # Equal heights (collapsed) and rising heights or τ (folded) are reported apart.
     @inbounds for i in 1:nx, j in 1:ny
-        ok = true
+        fold = false; coll = false
         for k in 1:nk-1
-            (res.z[k+1, j, i] < res.z[k, j, i] && (!vertical_tau || res.tau500[k+1, j, i] > res.tau500[k, j, i])) || (ok = false)
+            dz = res.z[k+1, j, i] - res.z[k, j, i]
+            (dz > 0 || (vertical_tau && !(res.tau500[k+1, j, i] > res.tau500[k, j, i]))) && (fold = true)
+            dz == 0 && (coll = true)
         end
-        ok || (nfold += 1)
+        fold && (nfold += 1); coll && !fold && (ncoll += 1)
     end
-    nfold = gcount(par, nfold)
-    nfold > 0 && return fail!(st, :folded, nfold, "$nfold columns where z does not decrease or τ does not increase downwards")
+    nfold = gcount(par, nfold); ncoll = gcount(par, ncoll)
+    nfold > 0 && return fail!(st, :folded, nfold, "$nfold columns where z rises or τ does not increase downwards")
+    ncoll > 0 && return fail!(st, :collapsed, ncoll,
+                              "$ncoll columns with a layer of zero thickness (Δz below the round-off of z; extreme ln P)")
     return st
 end

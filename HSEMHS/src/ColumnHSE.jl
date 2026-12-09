@@ -199,6 +199,8 @@ function column_hse(par::ParCtx, grid::Grid, T::Field, eos, o::HSEOpts)
     mph = mass_per_H(eos)
     ncol = b.nx * b.ny
     nchunk = min(ncol, 8 * Threads.nthreads())
+    # compiled here rather than by the threads at once (see `PoissonTau.hse_columns!`)
+    ncol > 0 && precompile(hse_column!, (Vector{Float64}, Vector{Float64}, Vector{Float64}, typeof(z), typeof(eos), typeof(o)))
     Threads.@threads :static for ch in 1:nchunk
         Xc = zeros(NZ); u = zeros(NZ); m = zeros(NZ); chi = zeros(NZ); tau = zeros(NZ)
         Pc = zeros(NZ); rc = zeros(NZ); nc = zeros(NZ); sc = zeros(UInt8, NZ)
