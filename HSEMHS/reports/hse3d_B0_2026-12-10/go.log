@@ -1,0 +1,21 @@
+../IO/tau252_B0/input_eos_mu0.5_az0.nc max|B| = 0.0
+../IO/tau252_B0/input_eos_mu0.707_az0.nc max|B| = 0.0
+../IO/tau252_B0/input_eos_mu1.0.nc max|B| = 0.0
+../IO/tau252_B0/input_logm_mu1.0.nc max|B| = 0.0
+../IO/tau252_B0/input_m3d_mu1.0.nc max|B| = 0.0
+../IO/tau252_B0/perturbed/input_large_s1.nc max|B| = 0.0
+../IO/tau252_B0/perturbed/input_large_s2.nc max|B| = 0.0
+../IO/tau252_B0/perturbed/input_large_s3.nc max|B| = 0.0
+../IO/tau252_B0/perturbed/input_small_s1.nc max|B| = 0.0
+../IO/tau252_B0/perturbed/input_small_s2.nc max|B| = 0.0
+../IO/tau252_B0/perturbed/input_small_s3.nc max|B| = 0.0
+cutp_m0.3 EXIT 0 end 2026-12-10T00:21:23+01:00
+cutp_m0.69 EXIT 0 end 2026-12-10T00:23:11+01:00
+cutp_p0.3 EXIT 0 end 2026-12-10T00:24:42+01:00
+cutp_p0.69 EXIT 0 end 2026-12-10T00:26:11+01:00
+mhs_eos_mu0.5_az0 EXIT 0 end 2026-12-10T00:28:04+01:00
+mhs_eos_mu0.707_az0 EXIT 0 end 2026-12-10T00:29:46+01:00
+mhs_eos_mu1.0 EXIT 0 end 2026-12-10T00:31:19+01:00
+mhs_logm_mu1.0 EXIT 0 end 2026-12-10T00:32:43+01:00
+mhs_m3d_mu1.0 EXIT 0 end 2026-12-10T00:34:09+01:00
+mhs_pert_large_s1 EXIT 0 end 2026-12-10T00:35:46+01:00
