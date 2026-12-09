@@ -1,0 +1,24 @@
+gs_mu1.0 1.0 0
+gs_mu1.0_dz125 1.0 0 dz_m=125
+gs_mu1.0_dz62.5 1.0 0 dz_m=62.5
+gs_mu1.0_nx128_dl0.2 1.0 0 nx=128 dlt=0.2
+gs_mu1.0_nx256_dl0.2 1.0 0 nx=256 dlt=0.2
+gs_mu1.0_nx128_dl0.1 1.0 0 nx=128 dlt=0.1
+gs_mu1.0_nx256_dl0.1 1.0 0 nx=256 dlt=0.1
+gs_mu1.0_nx512_dl0.1 1.0 0 nx=512 dlt=0.1
+gs_mu1.0_nx256_dl0.05 1.0 0 nx=256 dlt=0.05
+gs_mu1.0_nx512_dl0.05 1.0 0 nx=512 dlt=0.05
+ff_mu1.0 1.0 0 field=0
+rot_mu1.0 1.0 30 nx=128 ny=128 box_mm=6 waves_x=2 waves_y=1
+gs_mu0.3 0.3 0
+gs_mu0.3_dz125 0.3 0 dz_m=125
+gs_mu0.3_dz62.5 0.3 0 dz_m=62.5
+gs_mu0.3_nx128_dl0.2 0.3 0 nx=128 dlt=0.2
+gs_mu0.3_nx256_dl0.2 0.3 0 nx=256 dlt=0.2
+gs_mu0.3_nx128_dl0.1 0.3 0 nx=128 dlt=0.1
+gs_mu0.3_nx256_dl0.1 0.3 0 nx=256 dlt=0.1
+gs_mu0.3_nx512_dl0.1 0.3 0 nx=512 dlt=0.1
+gs_mu0.3_nx256_dl0.05 0.3 0 nx=256 dlt=0.05
+gs_mu0.3_nx512_dl0.05 0.3 0 nx=512 dlt=0.05
+ff_mu0.3 0.3 0 field=0
+rot_mu0.3 0.3 30 nx=128 ny=128 box_mm=6 waves_x=2 waves_y=1

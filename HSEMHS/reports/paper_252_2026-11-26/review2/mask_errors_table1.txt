@@ -1,0 +1,35 @@
+z(τ500=1) error (km) and Δln P over the solved band, by mask: bias / rms / scatter (std); n = columns
+case                         mask          n |  z1 bias    rms    std | ΔlnP bias    rms
+μ=1 own τ: column HSE        strong      689 |    +19.3   42.5   37.9 |    -0.068  0.165
+μ=1 own τ: column HSE        quiet     57873 |     -0.6   19.9   19.9 |    +0.003  0.076
+μ=1 own τ: column HSE        interm.    4942 |     +4.2   24.7   24.4 |    +0.003  0.102
+μ=1 own τ: MHS -4            strong      689 |     +4.7   28.1   27.7 |    +0.033  0.112
+μ=1 own τ: MHS -4            quiet     57873 |     -0.8   22.0   22.0 |    +0.007  0.072
+μ=1 own τ: MHS -4            interm.    4942 |     +8.4   28.2   26.9 |    +0.018  0.079
+μ=1 M3D τ: column HSE        strong      689 |    +16.0   41.1   37.8 |    -0.150  0.252
+μ=1 M3D τ: column HSE        quiet     57773 |     -0.6   19.9   19.9 |    -0.037  0.122
+μ=1 M3D τ: column HSE        interm.    5042 |     +4.5   24.7   24.3 |    -0.050  0.158
+μ=1 M3D τ: MHS -4            strong      689 |     +4.7   28.2   27.8 |    -0.043  0.172
+μ=1 M3D τ: MHS -4            quiet     57773 |     -0.9   22.2   22.2 |    -0.033  0.114
+μ=1 M3D τ: MHS -4            interm.    5042 |     +9.4   28.5   26.9 |    -0.035  0.127
+μ=0.707 inc: column HSE      strong      578 |    +26.1   58.9   52.8 |    +0.009  0.196
+μ=0.707 inc: column HSE      quiet     58374 |     -0.7   20.4   20.4 |    +0.004  0.089
+μ=0.707 inc: column HSE      interm.    4552 |     +5.3   26.9   26.4 |    +0.006  0.120
+μ=0.707 inc: MHS -4          strong      578 |     +4.7   30.7   30.3 |    +0.056  0.218
+μ=0.707 inc: MHS -4          quiet     58374 |     -0.6   21.4   21.4 |    +0.008  0.084
+μ=0.707 inc: MHS -4          interm.    4552 |     +6.7   27.9   27.1 |    +0.023  0.106
+μ=0.5 inc: column HSE        strong      533 |    +33.1   59.2   49.1 |    -0.004  0.200
+μ=0.5 inc: column HSE        quiet     58785 |     -0.8   22.2   22.1 |    -0.001  0.100
+μ=0.5 inc: column HSE        interm.    4186 |     +6.4   28.2   27.4 |    +0.001  0.134
+μ=0.5 inc: MHS -4            strong      533 |     -1.8   47.3   47.3 |    +0.051  0.266
+μ=0.5 inc: MHS -4            quiet     58785 |     -0.5   27.0   27.0 |    +0.002  0.095
+μ=0.5 inc: MHS -4            interm.    4186 |     +6.7   38.7   38.1 |    +0.016  0.130
+μ=0.5 pp: MHS -4             strong      533 |    +52.8   93.3   76.9 |    +0.002  0.175
+μ=0.5 pp: MHS -4             quiet     58785 |     -0.9   45.2   45.2 |    +0.004  0.096
+μ=0.5 pp: MHS -4             interm.    4186 |     +6.5   63.4   63.1 |    +0.010  0.121
+m: column HSE                strong      689 |    +14.2  107.9  107.0 |    -0.099  0.227
+m: column HSE                quiet     57873 |     +2.1   54.4   54.3 |    -0.019  0.096
+m: column HSE                interm.    4942 |    -27.2   69.7   64.2 |    -0.014  0.140
+m: MHS -0.5                  strong      689 |     +3.1   25.3   25.1 |    +0.026  0.117
+m: MHS -0.5                  quiet     57873 |     -0.4   18.9   18.9 |    -0.008  0.079
+m: MHS -0.5                  interm.    4942 |     +3.9   24.5   24.2 |    +0.004  0.085

@@ -1,0 +1,100 @@
+units and config |   18     18  1.1s
+operators: 1D exactness and order |   24     24  0.7s
+operators: numpy.gradient oracle |     0  0.4s
+operators: 3D transposes, single rank |    1      1  3.4s
+operators: Lorentz and divergence of simple fields |    3      3  0.3s
+parallel: decomposition, halos, reductions (single rank) |   58     58  2.5s
+reader: fixtures |   14     14  6.1s
+reader: production input hyperslab |    3      3  4.8s
+output: schema and token-ring write (single rank) |    2      2  4.9s
+output: parallel HDF5 only when asked, > 1 rank, MPI-IO and a parallel file system |    9      9  0.6s
+Gate 0 reproduction (spec §3) |   39     39  0.4s
+Gate 1: direct solver vs Python oracle |     0  0.0s
+Gate 1: opacity port and partials vs Python |     0  0.0s
+Gate 1: hot branch = direct model where both converge |    2      2  0.4s
+Gate 1: table |    9      9  7.2s
+Gate 2: isothermal ideal gas |    9      9  1.1s
+Gate 2: ln T-linear ideal gas, analytic and 4th order |    2      2  0.4s
+Gate 2: tau500 closure (E1) and order |   13     13  0.3s
+Gate 2: Wittmann table on Bifrost columns |    8      8  2.9s
+Gate 2: thread and rank invariance (bitwise) |   13     13  1m01.2s
+M3: screening hand cases |    7      7  0.6s
+gradient: ideal gas |   10     10  1.4s
+gradient: Wittmann table |   10     10  1.0s
+gradient: forward/adjoint allocations |    1      1  0.1s
+gradient: thread and rank invariance |    7      7  37.3s
+Gate C1a: uniform T(z), B = 0 reproduces column_hse |   11     11  8.6s
+Gate C1b: uniform B, L = 0 to rounding |    2      2  1.8s
+Gate C2: potential field gives L = 0 and div B = 0 to truncation order |    3      3  2.4s
+Gate C3 (collocated scheme, comparison only): checkerboard modes |    3       1      4  15.0s
+M6a: div∘curl ≡ 0 and transposes (single rank) |    5      5  3.6s
+M6a: curl converges at second order on a smooth nonuniform grid |    1      1  5.6s
+M6a: dual curl (J) converges at second order on interior edges |    2      2  5.3s
+staggered gradient: ideal gas |   18     18  7.6s
+staggered gradient: Wittmann table |   18     18  5.8s
+staggered: vertical initializer is exact discrete HSE |    2      2  0.1s
+staggered: GN diagonal positive, A0 data fit |    4      4  10.8s
+staggered gradient: forward/adjoint allocations |      1      1  0.2s
+staggered gradient: thread and rank invariance |    7      7  1m11.5s
+staggered: Gauss–Newton Hessian product |    8      8  1.4s
+staggered: colored Ã preconditioner diagonal is the exact GN diagonal (M5) |    2      2  33.3s
+M5: constrained pressure projection and block termination (Codex review counterexamples) |    6      6  9.4s
+M5b: pressure block keeps one base model, final steps inside the trust ball (Codex follow-up) |   17     17  6.3s
+M5c: audits, joint trust-region GN, stalled_at_floor policy |    9      9  25.2s
+M5d: GN layer diagonal, joint-GN block options and diagnostics (Codex M5c review) |   10     10  4.5s
+Gate C1a (staggered): uniform T(z), B = 0, no floor |   13     13  46.2s
+Gate C1b (staggered): uniform B |    4      4  1m05.0s
+Gate C2 (staggered): potential field from an analytic A |    3       1      4  12.0s
+Gate C3 (staggered): checkerboard modes |   10     10  12m03.2s
+M5: discrepancy continuation, noise-free uniform B (upper-bound branch) |    3      3  12.3s
+M5g: face hinge/barrier parameters are validated |    7      7  0.2s
+M5g: barrier gradient and Hessian near the bound (finite differences inside the domain) |   10     10  1.0s
+M5g: barrier-safe preconditioner near the bound (Codex M5f reproducer, asserted) |   10     10  0.7s
+M5g: fraction to the boundary from the exact linear face map |   10     10  0.1s
+M5g: bounded joint GN near an active face — validation, feasibility, invariants |   13     13  8.7s
+M5g: pressure and magnetic changes are measured separately |    5      5  0.2s
+M5h: z(τ = 1) on a known exponential extinction profile |    6      6  0.1s
+M5h: tau1_heights! and change statistics — pressure-driven and magnetic-only changes, missing crossings |   12     12  1.1s
+tau-grid column HSE: a hot-over-cool level is resolved, not averaged |    4      4  2.3s
+embedded API (single rank) |  103    103  6m18.6s
+given electron density |   31     31  7.9s
+NLTE EOS      |    8      8  2.2s
+viewing angle |  133    133  11.1s
+column-block preconditioner |  116    116  1m08.6s
+warm start    |   47     47  7.1s
+MPI n=2       |   38     38  46.1s
+MPI n=2       |   38     38  46.1s
+MPI n=4       |   38     38  48.8s
+MPI n=4       |   38     38  48.8s
+MPI n=4       |   38     38  48.8s
+MPI n=4       |   38     38  48.8s
+MPI n=6      MPI n=6       |   38     38  54.5s
+MPI n=6       |  |   38     38  54.5s
+MPI n=6       |   38     38  54.5s
+MPI n=6       |   38     38  54.5s
+equilibrium adjoint on 2 ranks |   40     40  5m42.0s
+equilibrium adjoint on 2 ranks |   40     40  5m42.0s
+equilibrium adjoint on 3 ranks |   40     40  5m02.2s
+equilibrium adjoint on 3 ranks |   40     40  5m02.2s
+equilibrium adjoint on 3 ranks |   40     40  5m02.2s
+viewing angle on 2 ranks |   42     42  1m29.4s
+viewing angle on 2 ranks |   42     42  1m29.4s
+viewing angle on 3 ranks |   36     36  1m25.8s
+viewing angle on 3 ranks |   36     36  1m25.7s
+viewing angle on 3 ranks |   36     36  1m25.7s
+viewing angle on 4 ranks |   42     42  1m29.0s
+viewing angle on 4 ranks |   42     42  1m29.0s
+viewing angle on 4 ranks |   42     42  1m29.0s
+viewing angle on 4 ranks |   42     42  1m29.0s
+Pass  Total     Timeembedded MPI n=2 |   30     30  
+embedded MPI n=2 |   30     30  1m28.6s
+embedded MPI n=3 |   30     30  1m25.9s
+embedded MPI n=3 |   30     30  embedded MPI n=3 | 1m25.9s
+embedded MPI n=4 |   32     32  1m28.2s
+embedded MPI n=4 |   32     32  1m28.1s
+embedded MPI n=4 |   32     32  1m28.2s
+embedded MPI n=4 |   32     32  1m28.1s
+column-mass axis |  338    338  12.9s
+equilibrium adjoint |  497    497  5m54.6s
+MPI ranks     |   11     11  22m24.5s
+WALL 3444.12 s

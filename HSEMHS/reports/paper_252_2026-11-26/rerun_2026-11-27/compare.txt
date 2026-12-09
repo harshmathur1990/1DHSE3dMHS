@@ -1,0 +1,115 @@
+colhse_eos_mu0.5_az0.h5            datasets identical 11, differing 0; max |Δ| 0 ()   old: wall 53.15 s, exit 0, steps - | new: wall 53.38 s, exit 0, steps -
+colhse_eos_mu0.707_az0.h5          datasets identical 11, differing 0; max |Δ| 0 ()   old: wall 53.25 s, exit 0, steps - | new: wall 53.46 s, exit 0, steps -
+colhse_eos_mu1.0.h5                datasets identical 11, differing 0; max |Δ| 0 ()   old: wall 58.71 s, exit 0, steps - | new: wall 55.02 s, exit 0, steps -
+colhse_logm_mu1.0.h5               datasets identical 12, differing 0; max |Δ| 0 ()   old: wall 53.39 s, exit 0, steps - | new: wall 53.20 s, exit 0, steps -
+colhse_m3d_mu1.0.h5                datasets identical 11, differing 0; max |Δ| 0 ()   old: wall 53.38 s, exit 0, steps - | new: wall 52.96 s, exit 0, steps -
+colhse_pert_large_s1.h5            datasets identical 11, differing 0; max |Δ| 0 ()   old: wall 53.16 s, exit 0, steps - | new: wall 52.99 s, exit 0, steps -
+colhse_pert_large_s2.h5            datasets identical 11, differing 0; max |Δ| 0 ()   old: wall 53.05 s, exit 0, steps - | new: wall 53.13 s, exit 0, steps -
+colhse_pert_large_s3.h5            datasets identical 11, differing 0; max |Δ| 0 ()   old: wall 53.31 s, exit 0, steps - | new: wall 53.15 s, exit 0, steps -
+colhse_pert_small_s1.h5            datasets identical 11, differing 0; max |Δ| 0 ()   old: wall 63.64 s, exit 0, steps - | new: wall 52.99 s, exit 0, steps -
+colhse_pert_small_s2.h5            datasets identical 11, differing 0; max |Δ| 0 ()   old: wall 53.58 s, exit 0, steps - | new: wall 53.59 s, exit 0, steps -
+colhse_pert_small_s3.h5            datasets identical 11, differing 0; max |Δ| 0 ()   old: wall 52.91 s, exit 0, steps - | new: wall 53.33 s, exit 0, steps -
+cut6_eos_mu1.0.h5                  datasets identical 11, differing 0; max |Δ| 0 ()   old: wall 157.47 s, exit 2, steps 37 | new: wall 154.46 s, exit 2, steps 37
+cutnone_eos_mu1.0.h5               datasets identical 11, differing 0; max |Δ| 0 ()   old: wall 163.53 s, exit 2, steps 34 | new: wall 161.45 s, exit 2, steps 34
+diag_colhse_eos_mu1.0.h5           datasets identical 5, differing 0; max |Δ| 0 ()   old: wall ? s, exit ?, steps - | new: wall ? s, exit ?, steps -
+diag_colhse_pert_large_s1.h5       datasets identical 5, differing 0; max |Δ| 0 ()   old: wall ? s, exit ?, steps - | new: wall ? s, exit ?, steps -
+diag_colhse_pert_large_s2.h5       datasets identical 5, differing 0; max |Δ| 0 ()   old: wall ? s, exit ?, steps - | new: wall ? s, exit ?, steps -
+diag_colhse_pert_large_s3.h5       datasets identical 5, differing 0; max |Δ| 0 ()   old: wall ? s, exit ?, steps - | new: wall ? s, exit ?, steps -
+diag_colhse_pert_small_s1.h5       datasets identical 5, differing 0; max |Δ| 0 ()   old: wall ? s, exit ?, steps - | new: wall ? s, exit ?, steps -
+diag_colhse_pert_small_s2.h5       datasets identical 5, differing 0; max |Δ| 0 ()   old: wall ? s, exit ?, steps - | new: wall ? s, exit ?, steps -
+diag_colhse_pert_small_s3.h5       datasets identical 5, differing 0; max |Δ| 0 ()   old: wall ? s, exit ?, steps - | new: wall ? s, exit ?, steps -
+diag_cut6_eos_mu1.0.h5             datasets identical 5, differing 0; max |Δ| 0 ()   old: wall ? s, exit ?, steps - | new: wall ? s, exit ?, steps -
+diag_cutnone_eos_mu1.0.h5          datasets identical 5, differing 0; max |Δ| 0 ()   old: wall ? s, exit ?, steps - | new: wall ? s, exit ?, steps -
+diag_mhs_eos_mu1.0.h5              datasets identical 5, differing 0; max |Δ| 0 ()   old: wall ? s, exit ?, steps - | new: wall ? s, exit ?, steps -
+diag_mhs_pert_large_s1.h5          datasets identical 5, differing 0; max |Δ| 0 ()   old: wall ? s, exit ?, steps - | new: wall ? s, exit ?, steps -
+diag_mhs_pert_large_s2.h5          datasets identical 5, differing 0; max |Δ| 0 ()   old: wall ? s, exit ?, steps - | new: wall ? s, exit ?, steps -
+diag_mhs_pert_large_s3.h5          datasets identical 5, differing 0; max |Δ| 0 ()   old: wall ? s, exit ?, steps - | new: wall ? s, exit ?, steps -
+diag_mhs_pert_small_s1.h5          datasets identical 5, differing 0; max |Δ| 0 ()   old: wall ? s, exit ?, steps - | new: wall ? s, exit ?, steps -
+diag_mhs_pert_small_s2.h5          datasets identical 5, differing 0; max |Δ| 0 ()   old: wall ? s, exit ?, steps - | new: wall ? s, exit ?, steps -
+diag_mhs_pert_small_s3.h5          datasets identical 5, differing 0; max |Δ| 0 ()   old: wall ? s, exit ?, steps - | new: wall ? s, exit ?, steps -
+diag_truth_eos_mu1.0.h5            datasets identical 5, differing 0; max |Δ| 0 ()   old: wall ? s, exit ?, steps - | new: wall ? s, exit ?, steps -
+mhs_eos_mu0.5_az0.h5               datasets identical 11, differing 0; max |Δ| 0 ()   old: wall 213.61 s, exit 0, steps 33 | new: wall 213.89 s, exit 0, steps 33
+mhs_eos_mu0.707_az0.h5             datasets identical 11, differing 0; max |Δ| 0 ()   old: wall 164.66 s, exit 0, steps 37 | new: wall 164.22 s, exit 0, steps 37
+mhs_eos_mu1.0.h5                   datasets identical 11, differing 0; max |Δ| 0 ()   old: wall 122.65 s, exit 0, steps 15 | new: wall 122.04 s, exit 0, steps 15
+mhs_logm_mu1.0.h5                  datasets identical 12, differing 0; max |Δ| 0 ()   old: wall 92.31 s, exit 0, steps 6 | new: wall 92.74 s, exit 0, steps 6
+mhs_m3d_mu1.0.h5                   datasets identical 11, differing 0; max |Δ| 0 ()   old: wall 100.80 s, exit 0, steps 8 | new: wall 100.61 s, exit 0, steps 8
+mhs_pert_large_s1.h5               datasets identical 11, differing 0; max |Δ| 0 ()   old: wall 142.28 s, exit 0, steps 32 | new: wall 140.64 s, exit 0, steps 32
+mhs_pert_large_s2.h5               datasets identical 11, differing 0; max |Δ| 0 ()   old: wall 119.51 s, exit 0, steps 19 | new: wall 120.28 s, exit 0, steps 19
+mhs_pert_large_s3.h5               datasets identical 11, differing 0; max |Δ| 0 ()   old: wall 150.28 s, exit 0, steps 23 | new: wall 151.11 s, exit 0, steps 23
+mhs_pert_small_s1.h5               datasets identical 11, differing 0; max |Δ| 0 ()   old: wall 112.78 s, exit 0, steps 14 | new: wall 111.01 s, exit 0, steps 14
+mhs_pert_small_s2.h5               datasets identical 11, differing 0; max |Δ| 0 ()   old: wall 115.76 s, exit 0, steps 17 | new: wall 114.82 s, exit 0, steps 17
+mhs_pert_small_s3.h5               datasets identical 11, differing 0; max |Δ| 0 ()   old: wall 129.04 s, exit 0, steps 19 | new: wall 127.42 s, exit 0, steps 19
+mhspp_eos_mu0.5_az0.h5             datasets identical 11, differing 0; max |Δ| 0 ()   old: wall 140.48 s, exit 0, steps 24 | new: wall 138.97 s, exit 0, steps 24
+div_colhse_eos_mu1.0.h5            datasets identical 7, differing 0; max |Δ| 0 ()   old: wall ? s, exit ?, steps - | new: wall ? s, exit ?, steps -
+div_mhs_eos_mu1.0.h5               datasets identical 7, differing 0; max |Δ| 0 ()   old: wall ? s, exit ?, steps - | new: wall ? s, exit ?, steps -
+div_mhs_w0.1.h5                    datasets identical 7, differing 0; max |Δ| 0 ()   old: wall ? s, exit ?, steps - | new: wall ? s, exit ?, steps -
+div_mhs_w10.h5                     datasets identical 7, differing 0; max |Δ| 0 ()   old: wall ? s, exit ?, steps - | new: wall ? s, exit ?, steps -
+div_truth.h5                       datasets identical 7, differing 0; max |Δ| 0 ()   old: wall ? s, exit ?, steps - | new: wall ? s, exit ?, steps -
+mhs_w0.1.h5                        datasets identical 11, differing 0; max |Δ| 0 ()   old: wall 464.58 s, exit 0, steps 32 | new: wall 336.76 s, exit 0, steps 32
+mhs_w10.h5                         datasets identical 11, differing 0; max |Δ| 0 ()   old: wall 403.04 s, exit 0, steps 22 | new: wall 290.58 s, exit 0, steps 22
+cut5_eos_mu1.0.h5.failed.txt | status = eos_failure
+reason = collapsed
+config = /mn/stornext/d9/data/harshm/HSEMHS/HSEMHS/out/paper_rerun_2026-11-27/main/cut5_eos_mu1.0.toml
+time = 2026-11-27T16:56:00.040
+output_not_written = /mn/stornext/d9/data/harshm/HSEMHS/HSEMHS/out/paper_rerun_2026-11-27/main/cut5_eos_mu1.0.h5
+existing_file
+control ff_mu0.3r_ref steps.txt differs
+control ff_mu0.3v_prod steps.txt differs
+control ff_mu0.3v_ref steps.txt differs
+control ff_mu1_prod steps.txt differs
+control ff_mu1_ref steps.txt differs
+control rot_mu0.3_bt steps.txt differs
+control rot_mu0.3_btpert steps.txt differs
+control rot_mu0.3_col steps.txt differs
+control rot_mu0.3_prod steps.txt differs
+control rot_mu1_bt steps.txt differs
+control rot_mu1_btpert steps.txt differs
+control rot_mu1_col steps.txt differs
+control rot_mu1_prod steps.txt differs
+control sw_nx128_dl0.1_mu0.3_bt steps.txt differs
+control sw_nx128_dl0.1_mu0.3_col steps.txt differs
+control sw_nx128_dl0.1_mu0.3_prod steps.txt differs
+control sw_nx128_dl0.1_mu1_bt steps.txt differs
+control sw_nx128_dl0.1_mu1_col steps.txt differs
+control sw_nx128_dl0.1_mu1_prod steps.txt differs
+control sw_nx128_dl0.2_mu0.3_bt steps.txt differs
+control sw_nx128_dl0.2_mu0.3_col steps.txt differs
+control sw_nx128_dl0.2_mu0.3_prod steps.txt differs
+control sw_nx128_dl0.2_mu1_bt steps.txt differs
+control sw_nx128_dl0.2_mu1_col steps.txt differs
+control sw_nx128_dl0.2_mu1_prod steps.txt differs
+control sw_nx256_dl0.05_mu0.3_bt steps.txt differs
+control sw_nx256_dl0.05_mu0.3_btprod steps.txt differs
+control sw_nx256_dl0.05_mu0.3_col steps.txt differs
+control sw_nx256_dl0.05_mu0.3_prod steps.txt differs
+control sw_nx256_dl0.05_mu1_bt steps.txt differs
+control sw_nx256_dl0.05_mu1_btprod steps.txt differs
+control sw_nx256_dl0.05_mu1_col steps.txt differs
+control sw_nx256_dl0.05_mu1_prod steps.txt differs
+control sw_nx256_dl0.1_mu0.3_bt steps.txt differs
+control sw_nx256_dl0.1_mu0.3_btprod steps.txt differs
+control sw_nx256_dl0.1_mu0.3_col steps.txt differs
+control sw_nx256_dl0.1_mu0.3_prod steps.txt differs
+control sw_nx256_dl0.1_mu1_bt steps.txt differs
+control sw_nx256_dl0.1_mu1_btprod steps.txt differs
+control sw_nx256_dl0.1_mu1_col steps.txt differs
+control sw_nx256_dl0.1_mu1_prod steps.txt differs
+control sw_nx256_dl0.2_mu0.3_bt steps.txt differs
+control sw_nx256_dl0.2_mu0.3_col steps.txt differs
+control sw_nx256_dl0.2_mu0.3_prod steps.txt differs
+control sw_nx256_dl0.2_mu1_bt steps.txt differs
+control sw_nx256_dl0.2_mu1_col steps.txt differs
+control sw_nx256_dl0.2_mu1_prod steps.txt differs
+control sw_nx512_dl0.05_mu0.3_bt steps.txt differs
+control sw_nx512_dl0.05_mu0.3_col steps.txt differs
+control sw_nx512_dl0.05_mu0.3_prod steps.txt differs
+control sw_nx512_dl0.05_mu1_bt steps.txt differs
+control sw_nx512_dl0.05_mu1_col steps.txt differs
+control sw_nx512_dl0.05_mu1_prod steps.txt differs
+control sw_nx512_dl0.1_mu0.3_bt steps.txt differs
+control sw_nx512_dl0.1_mu0.3_col steps.txt differs
+control sw_nx512_dl0.1_mu0.3_prod steps.txt differs
+control sw_nx512_dl0.1_mu1_bt steps.txt differs
+control sw_nx512_dl0.1_mu1_col steps.txt differs
+control sw_nx512_dl0.1_mu1_prod steps.txt differs
+control: 0 identical steps.txt, 59 differing
