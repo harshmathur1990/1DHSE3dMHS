@@ -124,6 +124,9 @@ const CONFIG_SCHEMA = [
         "klow" => 8,
         "damping" => "reg",            # reg (horizontal regularisation) | marquardt (needs block or hybrid)
         "qual_maxit" => 400,           # ltau: CG budget of the stop qualification (stop = gn)
+        "horiz_weight" => 1.0,         # ltau/logm: factor on the horizontal weights of Φ (sensitivity tests; E unchanged)
+        "lnp_bound" => 0.0,            # ltau/logm: > 0 keeps every solved ln P within ± this of the start (diagnostic)
+        "cut_dlnp" => 0.0,             # ltau/logm: added to the start ln P on the cut level and below (diagnostic)
     ],
     "tau_grid" => [                  # column-hse-ltau, mhs-poisson-ltau and the logm modes
         "align" => "ptot",             # ptot: P + B²/2μ₀ equal at one height; none: z = 0 at log10 τ (logm: log10 m) = 0 per column
@@ -263,7 +266,7 @@ end
 load_config(path::AbstractString) = parse_config(read(path, String); path = path)
 
 """Keys added after configs were hashed: part of the hash only when set to a non-default value."""
-const HASH_IF_SET = union(Set("poisson." .* ["lm", "forcing", "cg_cap", "eta_min", "eta_max", "precond", "klow", "damping", "logm_cut", "qual_maxit"]),
+const HASH_IF_SET = union(Set("poisson." .* ["lm", "forcing", "cg_cap", "eta_min", "eta_max", "precond", "klow", "damping", "logm_cut", "qual_maxit", "horiz_weight", "lnp_bound", "cut_dlnp"]),
                           Set("eos." .* ["model", "nlte_table_file", "nlte_correction"]), Set(["output.parallel_fs"]))
 
 """SHA-256 of the canonical parsed config, excluding keys irrelevant to restart identity."""

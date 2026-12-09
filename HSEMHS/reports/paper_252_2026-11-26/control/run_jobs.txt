@@ -1,0 +1,59 @@
+sw_nx128_dl0.2_mu1_col gs_mu1.0_nx128_dl0.2 1.0 0 inclined balance=ray logtau_cut=-4 stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+sw_nx128_dl0.2_mu1_bt gs_mu1.0_nx128_dl0.2 1.0 0 inclined balance=ray logtau_cut=-4 boundary=truth:@T start=truth:@T stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+sw_nx128_dl0.2_mu1_prod gs_mu1.0_nx128_dl0.2 1.0 0 inclined logtau_cut=-4 stop=gn max_steps=25
+sw_nx128_dl0.2_mu0.3_col gs_mu0.3_nx128_dl0.2 0.3 0 inclined balance=vertical logtau_cut=-3.6 stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+sw_nx128_dl0.2_mu0.3_bt gs_mu0.3_nx128_dl0.2 0.3 0 inclined balance=vertical logtau_cut=-3.6 boundary=truth:@T start=truth:@T stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+sw_nx128_dl0.2_mu0.3_prod gs_mu0.3_nx128_dl0.2 0.3 0 inclined logtau_cut=-3.6 stop=gn max_steps=25
+sw_nx256_dl0.2_mu1_col gs_mu1.0_nx256_dl0.2 1.0 0 inclined balance=ray logtau_cut=-4 stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+sw_nx256_dl0.2_mu1_bt gs_mu1.0_nx256_dl0.2 1.0 0 inclined balance=ray logtau_cut=-4 boundary=truth:@T start=truth:@T stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+sw_nx256_dl0.2_mu1_prod gs_mu1.0_nx256_dl0.2 1.0 0 inclined logtau_cut=-4 stop=gn max_steps=25
+sw_nx256_dl0.2_mu0.3_col gs_mu0.3_nx256_dl0.2 0.3 0 inclined balance=vertical logtau_cut=-3.6 stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+sw_nx256_dl0.2_mu0.3_bt gs_mu0.3_nx256_dl0.2 0.3 0 inclined balance=vertical logtau_cut=-3.6 boundary=truth:@T start=truth:@T stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+sw_nx256_dl0.2_mu0.3_prod gs_mu0.3_nx256_dl0.2 0.3 0 inclined logtau_cut=-3.6 stop=gn max_steps=25
+sw_nx128_dl0.1_mu1_col gs_mu1.0_nx128_dl0.1 1.0 0 inclined balance=ray logtau_cut=-4 stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+sw_nx128_dl0.1_mu1_bt gs_mu1.0_nx128_dl0.1 1.0 0 inclined balance=ray logtau_cut=-4 boundary=truth:@T start=truth:@T stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+sw_nx128_dl0.1_mu1_prod gs_mu1.0_nx128_dl0.1 1.0 0 inclined logtau_cut=-4 stop=gn max_steps=25
+sw_nx128_dl0.1_mu0.3_col gs_mu0.3_nx128_dl0.1 0.3 0 inclined balance=vertical logtau_cut=-3.6 stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+sw_nx128_dl0.1_mu0.3_bt gs_mu0.3_nx128_dl0.1 0.3 0 inclined balance=vertical logtau_cut=-3.6 boundary=truth:@T start=truth:@T stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+sw_nx128_dl0.1_mu0.3_prod gs_mu0.3_nx128_dl0.1 0.3 0 inclined logtau_cut=-3.6 stop=gn max_steps=25
+sw_nx256_dl0.1_mu1_col gs_mu1.0_nx256_dl0.1 1.0 0 inclined balance=ray logtau_cut=-4 stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+sw_nx256_dl0.1_mu1_bt gs_mu1.0_nx256_dl0.1 1.0 0 inclined balance=ray logtau_cut=-4 boundary=truth:@T start=truth:@T stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+sw_nx256_dl0.1_mu1_prod gs_mu1.0_nx256_dl0.1 1.0 0 inclined logtau_cut=-4 stop=gn max_steps=25
+sw_nx256_dl0.1_mu0.3_col gs_mu0.3_nx256_dl0.1 0.3 0 inclined balance=vertical logtau_cut=-3.6 stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+sw_nx256_dl0.1_mu0.3_bt gs_mu0.3_nx256_dl0.1 0.3 0 inclined balance=vertical logtau_cut=-3.6 boundary=truth:@T start=truth:@T stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+sw_nx256_dl0.1_mu0.3_prod gs_mu0.3_nx256_dl0.1 0.3 0 inclined logtau_cut=-3.6 stop=gn max_steps=25
+sw_nx512_dl0.1_mu1_col gs_mu1.0_nx512_dl0.1 1.0 0 inclined balance=ray logtau_cut=-4 stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+sw_nx512_dl0.1_mu1_bt gs_mu1.0_nx512_dl0.1 1.0 0 inclined balance=ray logtau_cut=-4 boundary=truth:@T start=truth:@T stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+sw_nx512_dl0.1_mu1_prod gs_mu1.0_nx512_dl0.1 1.0 0 inclined logtau_cut=-4 stop=gn max_steps=25
+sw_nx512_dl0.1_mu0.3_col gs_mu0.3_nx512_dl0.1 0.3 0 inclined balance=vertical logtau_cut=-3.6 stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+sw_nx512_dl0.1_mu0.3_bt gs_mu0.3_nx512_dl0.1 0.3 0 inclined balance=vertical logtau_cut=-3.6 boundary=truth:@T start=truth:@T stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+sw_nx512_dl0.1_mu0.3_prod gs_mu0.3_nx512_dl0.1 0.3 0 inclined logtau_cut=-3.6 stop=gn max_steps=25
+sw_nx256_dl0.05_mu1_col gs_mu1.0_nx256_dl0.05 1.0 0 inclined balance=ray logtau_cut=-4 stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+sw_nx256_dl0.05_mu1_bt gs_mu1.0_nx256_dl0.05 1.0 0 inclined balance=ray logtau_cut=-4 boundary=truth:@T start=truth:@T stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+sw_nx256_dl0.05_mu1_prod gs_mu1.0_nx256_dl0.05 1.0 0 inclined logtau_cut=-4 stop=gn max_steps=25
+sw_nx256_dl0.05_mu0.3_col gs_mu0.3_nx256_dl0.05 0.3 0 inclined balance=vertical logtau_cut=-3.6 stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+sw_nx256_dl0.05_mu0.3_bt gs_mu0.3_nx256_dl0.05 0.3 0 inclined balance=vertical logtau_cut=-3.6 boundary=truth:@T start=truth:@T stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+sw_nx256_dl0.05_mu0.3_prod gs_mu0.3_nx256_dl0.05 0.3 0 inclined logtau_cut=-3.6 stop=gn max_steps=25
+sw_nx512_dl0.05_mu1_col gs_mu1.0_nx512_dl0.05 1.0 0 inclined balance=ray logtau_cut=-4 stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+sw_nx512_dl0.05_mu1_bt gs_mu1.0_nx512_dl0.05 1.0 0 inclined balance=ray logtau_cut=-4 boundary=truth:@T start=truth:@T stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+sw_nx512_dl0.05_mu1_prod gs_mu1.0_nx512_dl0.05 1.0 0 inclined logtau_cut=-4 stop=gn max_steps=25
+sw_nx512_dl0.05_mu0.3_col gs_mu0.3_nx512_dl0.05 0.3 0 inclined balance=vertical logtau_cut=-3.6 stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+sw_nx512_dl0.05_mu0.3_bt gs_mu0.3_nx512_dl0.05 0.3 0 inclined balance=vertical logtau_cut=-3.6 boundary=truth:@T start=truth:@T stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+sw_nx512_dl0.05_mu0.3_prod gs_mu0.3_nx512_dl0.05 0.3 0 inclined logtau_cut=-3.6 stop=gn max_steps=25
+sw_nx256_dl0.1_mu1_btprod gs_mu1.0_nx256_dl0.1 1.0 0 inclined logtau_cut=-4 boundary=truth:@T stop=gn max_steps=25
+sw_nx256_dl0.1_mu0.3_btprod gs_mu0.3_nx256_dl0.1 0.3 0 inclined logtau_cut=-3.6 boundary=truth:@T stop=gn max_steps=25
+sw_nx256_dl0.05_mu1_btprod gs_mu1.0_nx256_dl0.05 1.0 0 inclined logtau_cut=-4 boundary=truth:@T stop=gn max_steps=25
+sw_nx256_dl0.05_mu0.3_btprod gs_mu0.3_nx256_dl0.05 0.3 0 inclined logtau_cut=-3.6 boundary=truth:@T stop=gn max_steps=25
+ff_mu1_ref ff_mu1.0 1.0 0 inclined balance=ray logtau_cut=-4 stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+ff_mu1_prod ff_mu1.0 1.0 0 inclined logtau_cut=-4 stop=gn max_steps=25
+ff_mu0.3v_ref ff_mu0.3 0.3 0 inclined balance=vertical logtau_cut=-3.5 stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+ff_mu0.3r_ref ff_mu0.3 0.3 0 inclined balance=ray logtau_cut=-3.5 stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+ff_mu0.3v_prod ff_mu0.3 0.3 0 inclined logtau_cut=-3.5 stop=gn max_steps=25
+rot_mu1_bt rot_mu1.0 1.0 30 inclined balance=ray logtau_cut=-4 boundary=truth:@T start=truth:@T stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+rot_mu1_btpert rot_mu1.0 1.0 30 inclined balance=ray logtau_cut=-4 boundary=truth:@T start=truth:@T perturb_lnp=0.05 perturb_c_km=5 stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+rot_mu1_col rot_mu1.0 1.0 30 inclined balance=ray logtau_cut=-4 stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+rot_mu1_prod rot_mu1.0 1.0 30 inclined logtau_cut=-4 stop=gn max_steps=25
+rot_mu0.3_bt rot_mu0.3 0.3 30 inclined balance=vertical logtau_cut=-3.5 boundary=truth:@T start=truth:@T stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+rot_mu0.3_btpert rot_mu0.3 0.3 30 inclined balance=vertical logtau_cut=-3.5 boundary=truth:@T start=truth:@T perturb_lnp=0.05 perturb_c_km=5 stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+rot_mu0.3_col rot_mu0.3 0.3 30 inclined balance=vertical logtau_cut=-3.5 stop=phi lm=gain precond=fourier forcing=ew max_steps=80 eta_max=0.01 rtol=0 cg_cap=400
+rot_mu0.3_prod rot_mu0.3 0.3 30 inclined logtau_cut=-3.5 stop=gn max_steps=25

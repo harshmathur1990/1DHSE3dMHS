@@ -82,9 +82,14 @@ include("embedded_helpers.jl")
         @test isempty(H.option_errors(H.PoissonTauOptions(logtau_cut = lt[2], lm = :gain, forcing = :ew, precond = :hybrid,
                                                           damping = :marquardt), lt))
         for bad in ((lm = :nope,), (forcing = :nope,), (precond = :nope,), (damping = :nope,), (cg_cap = 0,),
-                    (eta_min = 0.2, eta_max = 0.1), (eta_max = 1.0,), (klow = -1,), (damping = :marquardt,))
+                    (eta_min = 0.2, eta_max = 0.1), (eta_max = 1.0,), (klow = -1,), (damping = :marquardt,),
+                    (horiz_weight = 0.0,), (horiz_weight = 2.0, polish = 1), (lnp_bound = -1.0,), (cut_dlnp = NaN,),
+                    (lnp_bound = 2.0, polish = 1), (cut_dlnp = 0.3, polish = 1))
             @test !isempty(H.option_errors(H.PoissonTauOptions(; logtau_cut = lt[2], bad...), lt))
         end
+        # the sensitivity and diagnostic options are valid alone, and polish alone
+        @test isempty(H.option_errors(H.PoissonTauOptions(logtau_cut = lt[2], horiz_weight = 10.0, lnp_bound = 2.0, cut_dlnp = -0.3), lt))
+        @test isempty(H.option_errors(H.PoissonTauOptions(logtau_cut = lt[2], polish = 1), lt))
         @test !isempty(H.option_errors(H.ColumnZOptions(), z))                              # P_ref missing
         @test !isempty(H.option_errors(H.ColumnZOptions(P_ref = 1e5, anchor = :height, z_ref = 9e6), z))
         @test !isempty(H.option_errors(H.ColumnTauOptions(align = "median"), lt))
@@ -121,10 +126,10 @@ include("embedded_helpers.jl")
             @test !st.valid && st.reason == want
             ws.res = old
         end
-        # equal heights of adjacent levels are invalid: heights must strictly decrease downwards
+        # equal heights of adjacent levels are invalid (heights must strictly decrease downwards), reported as collapsed
         snap = H.snapshot(res); snap.z[9, 3, 3] = snap.z[8, 3, 3]; old = ws.res; ws.res = snap
         st = H.EquilibriumStatus(); H.check_fields!(ws, st)
-        @test !st.valid && st.reason == :folded
+        @test !st.valid && st.reason == :collapsed
         ws.res = old
         H.free_embedded!(ws)
         tau = load_tau_fixture("11x12", :)
@@ -237,8 +242,10 @@ include("embedded_helpers.jl")
         # budget in units of one local volume of Float64 (nk·ny·nx·8 bytes); see reports/embedding_api_gate.md. The
         # threaded kernels allocate per-thread scratch (column chunks, FFT line buffers), so the budget is a + b·threads,
         # fitted on the 24x18 fixtures at 1, 4, 8 and 16 threads (Julia 1.13.1, 29 Oct 2026; at 4 threads the gate's
-        # 1.8 / 4.7 / 1114 / 20282) and × 1.5; the Poisson kernels allocate temporaries every CG iteration
-        ab = Dict(:column_hse_z => (1.1, 0.14), :column_hse_ltau => (4.5, 0.01), :mhs_poisson_z => (620.0, 90.0),
+        # 1.8 / 4.7 / 1114 / 20282) and × 1.5; the Poisson kernels allocate temporaries every CG iteration. mhs_poisson_z
+        # varies by up to 30 % between runs with more than one thread (scheduling), refitted on the largest of repeated
+        # runs (Julia 1.12.3, 27 Nov 2026: 648 / 1486 / 1980 / 2524 at 1 / 4 / 8 / 16 threads)
+        ab = Dict(:column_hse_z => (1.1, 0.14), :column_hse_ltau => (4.5, 0.01), :mhs_poisson_z => (900.0, 110.0),
                   :mhs_poisson_ltau => (17300.0, 520.0))
         budgets = Dict(m => 1.5 * (a + b * Threads.nthreads()) for (m, (a, b)) in ab)
         for mode in filter(!H.mass_mode, H.EMBEDDED_MODES)

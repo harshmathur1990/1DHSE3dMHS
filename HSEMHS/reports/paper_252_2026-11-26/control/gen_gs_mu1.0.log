@@ -1,0 +1,8 @@
+μ 1.000 φ 0 t (0.000, 0.000); box 12.0 Mm, period 3.00 Mm, 256 × 8, dx 46.9 km; τ axis -8:0.1:1.4 (95 levels); fine dz 250 m, 14166 levels 3256 … -285 km
+D 0.30; at z = 0: P₀ 1.405e+04 Pa, T₀ 6141 K; max |B| at z = 0: 1235 G, at the top 0 G; f(0) 0.314
+audit (512 × 14164 points, dx 5.86 km, dz 250 m): EOS inversion ok 7251968, ln P outside the table 0, target ρ non-positive or non-finite 0, needs T below the valid EOS domain at this P 0, needs T above the valid EOS domain at this P 0
+  ln P margins to the table edges: 12.40 (below) / 24.41 (above); T 3277 … 30202 K (table 2172 … 1780743 K)
+  force balance max |R_x|/ρg 6.84e-05 (z -285 km), |R_z|/ρg 5.32e-04 (z -69 km; rms over levels 1.77e-05); max_level |∇·B| / max_level |∂B| 2.53e-05
+T range on the rays 3277 … 30209 K; rays with the top above the axis minimum 0; not reaching the bottom 0
+truth z(τ_LOS = 1): mean -33.1 km, min -68.6, max 0.0 (range 68.6 km)
+wrote out/control_2026-11-26/input_gs_mu1.0.nc and out/control_2026-11-26/truth_gs_mu1.0.h5

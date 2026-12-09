@@ -182,6 +182,11 @@ end
 """Every owned column by `hse_tau!` (threaded), recording into `tapes` (a matrix of HeunTape) unless it is `nothing`."""
 function hse_columns!(lnP, z, lT, lt, tab, g, mu, mass, tapes, nfail, bar)
     nt, ny, nx = size(lT)
+    # compile hse_tau! here, before the threads call it: compiled by several threads at once, Julia 1.12 at times kept
+    # code calling its `rhs` closure dynamically (boxed results, ~30× the solve's allocations, for the whole session)
+    nx * ny > 0 && precompile(Core.kwcall, (typeof((mu = mu, mass = mass, tape = tapes === nothing ? nothing : tapes[1, 1])),
+                                            typeof(hse_tau!), typeof(@view(lnP[:, 1, 1])), typeof(@view(z[:, 1, 1])),
+                                            typeof(@view(lT[:, 1, 1])), typeof(lt), typeof(tab), typeof(g)))
     @cols i j nx ny begin
         begin
             hse_tau!(@view(lnP[:, j, i]), @view(z[:, j, i]), @view(lT[:, j, i]), lt, tab, g; mu = mu, mass = mass,
@@ -1248,6 +1253,9 @@ another solve of the same cube, so that different starts minimise the same Φ; c
 `info.weights` returns those used, with the cut level and grid. `feas` (default true): each trial starts at no more
 than 0.99 of the fraction of δ that keeps every solved ln P inside the table less 2 EPS_PROBE (`feas_scale`; the steps
 it limited are counted in `info.work.feas_limited`); failed trials log their out-of-table cells (`eos_cells`).
+Diagnostics (not for production): `lnp_bound` > 0 projects every trial onto |ln P − ln P_start| ≤ lnp_bound on the solved
+levels (the line search still needs a decrease of Φ); `cut_dlnp` adds a constant to ln P of the start on the cut level
+and below, i.e. multiplies the fixed cut pressure by e^cut_dlnp.
 """
 function solve_tau(par, tab, g, lt, lT, Bx, By, Bz, u, z0, dx, dy; logtau_cut = -4.0, max_steps = 60, rtol = 1e-4,
                    n_consec = 3, cg_maxit = 80,
@@ -1256,7 +1264,7 @@ function solve_tau(par, tab, g, lt, lT, Bx, By, Bz, u, z0, dx, dy; logtau_cut = 
                    stop = :phi, gn_tol = 1e-3, gn_consec = 2, balance = :vertical, lm = :alpha, forcing = :fixed,
                    cg_cap = 200, eta_min = 0.005, eta_max = 0.1, precond = :fourier, klow = 8,
                    damping = :reg, cap_frac = 0.5, mlm_min = 0.01, weights = nothing, qualify = true, qual_tol = 1e-2,
-                   qual_maxit = 400, feas = true, mass = false)
+                   qual_maxit = 400, feas = true, mass = false, horiz_weight = 1.0, lnp_bound = 0.0, cut_dlnp = 0.0)
     nt, ny, nx = size(lT); NX = par.NX
     sw = precond == :switch; nsw = 0                 # nsw: the step after which :switch changed to column blocks
     pr, c = tp_setup(par, tab, g, lt, lT, Bx, By, Bz, z0, dx, dy; logtau_cut = logtau_cut, S = S, mu = mu, slant = slant,
@@ -1270,6 +1278,8 @@ function solve_tau(par, tab, g, lt, lT, Bx, By, Bz, u, z0, dx, dy; logtau_cut = 
     damping == :marquardt && (pr.prec == :fourier || sw) && error("solve_tau: damping = :marquardt needs precond = :block or :hybrid")
     mq = damping == :marquardt
     Z() = zeros(n1, ny, nx)
+    cut_dlnp != 0 && (@views u[kc:nt, :, :] .+= cut_dlnp)   # boundary sensitivity: the cut pressure (and the start below it) × e^cut_dlnp
+    uref = lnp_bound > 0 ? u[kc+1:nt, :, :] : nothing       # diagnostic box: every solved ln P within ±lnp_bound of the start
     _, bad = evaluate!(pr, u, c)
     if bad > 0                                       # gcount inside evaluate!: every rank takes this branch
         info = (reason = :eos_out_of_envelope, gn_decrement = NaN, gn_decrement_source = :not_evaluated, grad_norm = NaN, cg_its = 0, cg_rel = NaN,
@@ -1281,6 +1291,9 @@ function solve_tau(par, tab, g, lt, lT, Bx, By, Bz, u, z0, dx, dy; logtau_cut = 
     if weights !== nothing                           # the objective of another solve (same cube, grid and cut)
         check_weights(weights, n1, kc, NX, ny)
         pr.wc = copy(weights.wc); pr.wf = copy(weights.wf); pr.ereg = copy(weights.ereg)
+        Wtot = (2 * sum(pr.wc) + sum(pr.wf)) * ny * NX
+    elseif horiz_weight != 1                         # sensitivity of the solution to the residual metric: ereg stays as computed
+        pr.wc .*= horiz_weight
         Wtot = (2 * sum(pr.wc) + sum(pr.wf)) * ny * NX
     end
     wts = (wc = copy(pr.wc), wf = copy(pr.wf), ereg = copy(pr.ereg), kc = kc, n1 = n1, NX = NX, ny = ny)
@@ -1344,6 +1357,7 @@ function solve_tau(par, tab, g, lt, lT, Bx, By, Bz, u, z0, dx, dy; logtau_cut = 
             for ls in 1:12                                # 4 halvings, more while the trial leaves the EOS table
                 ls > 4 && bad == 0 && break
                 ut .= u; @views ut[kc+1:nt, :, :] .+= α .* δ[2:end, :, :]
+                uref === nothing || (@views ut[kc+1:nt, :, :] .= clamp.(ut[kc+1:nt, :, :], uref .- lnp_bound, uref .+ lnp_bound))
                 @views ct .= c .+ α .* δ[1, :, :]
                 Φt, bad = evaluate!(pr, ut, ct); ev_s += 1
                 bad == 0 && Φt < Φ && (accepted = true; break)
