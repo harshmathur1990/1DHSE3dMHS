@@ -68,7 +68,7 @@ with h5py.File(f"{IO}/truth_logm_mu1.0.h5") as f:
 # Fig. 1: z(τ=1) at μ = 1 (own τ): reference, column HSE, MHS on τ and on m; differences
 fig, ax = plt.subplots(2, 4, figsize=(W2, 3.4), sharex=True, sharey=True, constrained_layout=True)
 ext = [x[0], x[-1], x[0], x[-1]]
-kw = dict(origin="lower", extent=ext, cmap="RdBu_r", interpolation="nearest", vmin=-100, vmax=100)
+kw = dict(origin="lower", extent=ext, cmap="RdBu", interpolation="nearest", vmin=-100, vmax=100)
 im = ax[0, 0].imshow(T1["z1"] / 1e3, **kw); ax[0, 0].set_title("Bifrost")
 for i, (lab, d) in enumerate([(r"column HSE, $\tau$", col), (r"MHS, $\tau$", mhs), (r"MHS, $m$", mmhs)]):
     ax[0, i + 1].imshow(d["z1"] / 1e3, **kw); ax[0, i + 1].set_title(lab)
