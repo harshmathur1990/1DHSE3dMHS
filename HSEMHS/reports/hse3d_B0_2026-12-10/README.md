@@ -23,7 +23,7 @@ Every run converged (qualified stop) in 4–13 steps. The depression of τ500 = 
 | μ = 0.5 inclined | −7.7 (16 %) | −50.6 (103 %) | −15.4 (31 %) | −49.3 |
 | μ = 0.5 plane-parallel | −2.7 (5 %) | +5 | | −49.3 |
 | column mass | −5.4 (7 %) | −73 (95 %) | −64.6 (84 %) | −76.7 |
-| μ = 1, horizontal weight × 0.1 / × 10 | strong rms 101.6 / 110.5 km | 82 / 110 % | | |
+| μ = 1, horizontal weight × 0.1 / × 10 | strong rms 101.6 / 110.5 km | 110 / 82 % | | |
 | μ = 1, cut pressure × e^∓0.3, × 1/2, 2 | −3, 3, −7, 5 % | 89, 95, 86, 96 % | | |
 | μ = 1, small / large input errors | +0.2 ± 1.2 / −1.1 ± 1.4 km | 94 / 90 % | 74 / 77 % | |
 
