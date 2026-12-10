@@ -23,8 +23,8 @@
 ## Solver
 
 * `mhs-poisson-ltau` on a 504² Bifrost cube did not meet its stopping rule within 25 steps at any μ tested; on 252² maps
-  it converged within the 25 steps. A run that stops at the step limit returns a valid but unconverged atmosphere
-  (exit code 2).
+  it converged in 6–37 steps with `max_steps = 100`. A run that stops at the step limit returns a valid but unconverged
+  atmosphere (exit code 2).
 * `mhs-poisson-z` converges slowly.
 * `full-mhs-z` has not met its stopping rule in any production run, and a run on a 504² cube takes more than a day on four
   nodes.

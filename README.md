@@ -14,8 +14,9 @@ of a rank ([Running](#running)). The six fixed-B modes take a viewing angle (μ,
 [Viewing angle](#viewing-angle)). That is not the same as scientifically converged results: see
 [Stopping, status and what "finished" means](#stopping-status-and-what-finished-means), the
 [release result table](#release-result-table-τ-grid-modes-29-oct-2026) and [Known limitations](#known-limitations).
-On the full Bifrost cube `mhs-poisson-ltau` returns valid atmospheres at every μ tested but **does not meet its stopping
-rule within the default 25 steps at any μ** (status `max_iter`); `mhs-poisson-z` reached its step limit while still
+On the full 504² Bifrost cube `mhs-poisson-ltau` returns valid atmospheres at every μ tested but **does not meet its stopping
+rule within the default 25 steps at any μ** (status `max_iter`, 29 Oct); on the 252² paper inputs it converges in 6–37 steps,
+1.5–3.6 min on one node (26 Nov); `mhs-poisson-z` reached its step limit while still
 decreasing, and `full-mhs-z` has not reached its stopping rule in any production run. Before using a τ-grid mode, read
 [What the τ-grid modes are and are not](#what-the-τ-grid-modes-are-and-are-not).
 
@@ -65,11 +66,21 @@ thermodynamic atmosphere. Everything below applies to both unless named.
     τ-hydrostatic layers above.
 * **Heights relative to a gauge.** z is vertical in the local solar frame, gauged so that mean z(τ_LOS = 1) = 0. Column
   offsets come from the total-pressure alignment (column HSE) or from the solve (MHS).
-* **Budget-limited by default** (`mhs-poisson-ltau`). On a full 504² cube it ends at `max_steps` (status `max_iter`) at
-  every μ tested. `valid = true` means the fields are physically usable, not that the force balance converged.
-* **Fast enough for an inversion loop.** For 504² × 95: about 1 min for column HSE. The MHS solve (25 steps) takes 6.5–26
-  min on one node ([release table](#release-result-table-τ-grid-modes-29-oct-2026)), or 9–11 min on six hyades nodes
-  (2 Nov 2026).
+* **Budget-limited by default** (`mhs-poisson-ltau`). On a full 504² cube it ended at `max_steps` (status `max_iter`) at
+  every μ tested (29 Oct 2026). On the 252² inputs of the paper every run at the default cut converged (qualified stop) in
+  6–37 steps, with `max_steps = 100` (26 Nov 2026). `valid = true` means the fields are physically usable, not that the
+  force balance converged: check `status`.
+* **Fast enough for an inversion loop.** On one hyades node (8 ranks × 8 threads, one rank per NUMA domain; 26 Nov 2026), for
+  252² × 95:
+  * column HSE: about 1 min wall time, of which the solve is about 10 s (the rest is start-up and I/O);
+  * the MHS solve to a qualified stop: 1.5–3.6 min wall time, 41–162 s of it in the solve, against 1.8–18 min with the code
+    of 10 Nov ([`paper_252_2026-11-26`](HSEMHS/reports/paper_252_2026-11-26/README.md); settings `lm = "gain"`,
+    `forcing = "ew"`, `precond = "switch"`);
+  * a fixed 25 steps + polish: 63.5–67 s, against 631 s on one rank × 64 threads before the threading
+    ([Poisson modes after the threading](#poisson-modes-after-the-threading-25-nov-2026)).
+
+  The 504² × 95 cube has not been timed since; before the threading its 25 steps took 6.5–26 min on one node
+  ([release table](#release-result-table-τ-grid-modes-29-oct-2026)).
 
 **What they are not**
 
