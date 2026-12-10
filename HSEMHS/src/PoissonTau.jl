@@ -225,9 +225,10 @@ end
 Read a τ-grid input (IO/input-mhs-ltau.nc layout: log10tau500 (nt), x (NX), y (NY), temperature, B_x, B_y, B_z as h5py
 (x, y, τ); or the make_tau_input.py layout with logtau500, x_m, y_m and h5py (τ, y, x)); this rank's x slab, Julia (τ, y, x).
 Only x and y honour a units attribute; temperature and the field are read as K and T without conversion. A column-mass
-input is the first layout with log10m (nm, `read_log10m`) in place of log10tau500.
+input is the first layout with log10m (nm, `read_log10m`) in place of log10tau500. In the first layout the field may instead
+be given in the observer's frame (`tau_field`), rotated to the local frame of the view (μ = `mu`, φ = `azimuth_deg`).
 """
-function read_tau_input(par, path; xname = "x", yname = "y")
+function read_tau_input(par, path; xname = "x", yname = "y", mu = 1.0, azimuth_deg = 0.0)
     ir = owned_x(par)
     h5open(path, "r") do f
         if haskey(f, "log10tau500") || haskey(f, "log10m")
@@ -241,7 +242,7 @@ function read_tau_input(par, path; xname = "x", yname = "y")
             x, y = ax(xname), ax(yname)
             (length(x), length(y)) == (size(f["temperature"], 3), size(f["temperature"], 2)) ||
                 H.invalid("$path: x, y lengths $((length(x), length(y))) do not match temperature $(size(f["temperature"]))")
-            return lt, x, y, rd("temperature"), rd("B_x"), rd("B_y"), rd("B_z")
+            return lt, x, y, rd("temperature"), tau_field(par, f, path, rd, mu, azimuth_deg)...
         else
             rz(nm) = permutedims(Float64.(f[nm][ir, :, :]), (3, 2, 1))
             return read(f["logtau500"]), read(f["x_m"]), read(f["y_m"]), rz("T"), rz("Bx"), rz("By"), rz("Bz")
@@ -259,6 +260,43 @@ function read_log10m(f)
     off = u in ("kg m-2", "kg/m2", "kg/m^2", "kg m^-2") ? 0.0 : u in ("g cm-2", "g/cm2", "g/cm^2", "g cm^-2") ? 1.0 :
           H.invalid("log10m: unknown units \"$u\" (kg m-2 or g cm-2)")
     return Float64.(read(f["log10m"])) .+ off
+end
+
+const LOCAL_FIELD = ("B_x", "B_y", "B_z")
+const LOS_FIELD = ("B_los", "B_perp", "B_azimuth")
+const ANGLE_UNITS = Dict("deg" => π / 180, "degree" => π / 180, "degrees" => π / 180, "rad" => 1.0, "radian" => 1.0, "radians" => 1.0)
+
+"""`:local` or `:los`: which set of field datasets an input holds (`tau_field`); refuses a file with both, or with neither."""
+function field_frame(f, path)
+    loc, los = all(nm -> haskey(f, nm), LOCAL_FIELD), any(nm -> haskey(f, nm), LOS_FIELD)
+    loc && los && H.invalid("$path has both B_x, B_y, B_z and B_los, B_perp, B_azimuth: give the field once")
+    loc && return :local
+    all(nm -> haskey(f, nm), LOS_FIELD) && return :los
+    los && H.invalid("$path: B_los, B_perp and B_azimuth go together; it has only $(join(filter(nm -> haskey(f, nm), LOS_FIELD), ", "))")
+    H.invalid("$path has no field: give B_x, B_y, B_z (local frame) or B_los, B_perp, B_azimuth (observer's frame)")
+end
+
+"""
+The field of a τ-grid or column-mass input on this rank's slab, (Bx, By, Bz) [T] in the local frame (x, y horizontal, z
+vertical): `B_x`, `B_y`, `B_z` as stored (T); or, in the observer's frame, `B_los` (positive toward the observer) and
+`B_perp` (≥ 0) in T (or G with a units attribute) and `B_azimuth` (units attribute deg or rad, required; counterclockwise
+on the sky from the image of the local +x axis, disambiguated), rotated by `los_to_local` for the view (μ, φ).
+"""
+function tau_field(par, f, path, rd, mu, azimuth_deg)
+    field_frame(f, path) == :local && return rd("B_x"), rd("B_y"), rd("B_z")
+    function strength(nm)
+        a = attributes(f[nm])
+        fac = haskey(a, "units") ? H.unit_factor(f[nm], :field, nm) : 1.0
+        return rd(nm) .* fac
+    end
+    a = attributes(f["B_azimuth"])
+    haskey(a, "units") || H.invalid("$path: B_azimuth needs a units attribute (deg or rad)")
+    u = H.attr_string(read(a["units"]))
+    haskey(ANGLE_UNITS, u) || H.invalid("$path: B_azimuth unit \"$u\" is not deg or rad")
+    Blos, Bperp, chi = strength("B_los"), strength("B_perp"), rd("B_azimuth") .* ANGLE_UNITS[u]
+    nbad = gcount(par, count(v -> !(v >= 0), Bperp) + count(!isfinite, Blos) + count(!isfinite, chi))
+    nbad == 0 || H.invalid("$path: $nbad values of B_perp negative or of B_los, B_perp, B_azimuth not finite")
+    return H.los_to_local(Blos, Bperp, chi, mu, azimuth_deg)
 end
 
 """Global (NX, NY, nt) of a τ-grid or column-mass input file."""

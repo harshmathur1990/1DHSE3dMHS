@@ -75,7 +75,8 @@ export prepare_embedded, solve_embedded!, free_embedded!, snapshot, agree,
        prepare_column_hse_z, prepare_column_hse_ltau, prepare_mhs_poisson_z, prepare_mhs_poisson_ltau,
        prepare_column_hse_logm, prepare_mhs_poisson_logm,
        ColumnZOptions, ColumnTauOptions, ColumnMassOptions, PoissonZOptions, PoissonTauOptions, PoissonMassOptions, ViewOptions, option_errors,
-       EquilibriumStatus, EquilibriumResult, EmbeddedWorkspace, EMBEDDED_MODES, slab_range, init_parallel, free_parallel!
+       EquilibriumStatus, EquilibriumResult, EmbeddedWorkspace, EMBEDDED_MODES, slab_range, init_parallel, free_parallel!,
+       los_to_local, local_to_los
 
 # No __init__: loading HSEMHS changes no global state (BLAS and FFTW threads belong to the caller; the standalone entry
 # point scripts/run.jl sets BLAS to one thread itself).

@@ -13,17 +13,33 @@ For `column-hse-ltau` and `mhs-poisson-ltau`. One line of sight per pixel, all o
 | `x` | `(nx,)` | `units` attribute (m, km, cm, Mm); m if absent | uniform, increasing; footprint positions for μ < 1 |
 | `y` | `(ny,)` | as `x` | uniform, increasing |
 | `temperature` | `(nx, ny, ntau)` | K | read without conversion |
-| `B_x`, `B_y`, `B_z` | `(nx, ny, ntau)` | T | local solar frame (z vertical), disambiguated; read **without conversion** |
+| field | `(nx, ny, ntau)` | | either frame, below |
 
 | Global attribute | Used for |
 |---|---|
 | `gravity_m_s2` | g, when `physics.g = "from_input"`; otherwise give `physics.g` a number |
 
+The field is given in **one** of two frames:
+
+| Name | Units | Frame |
+|---|---|---|
+| `B_x`, `B_y`, `B_z` | T, read **without conversion** | local solar frame: x, y horizontal, z vertical |
+| `B_los` | T, or G with `units = "G"` | observer's frame: the component along the line of sight, positive toward the observer |
+| `B_perp` | T, or G with `units = "G"` | observer's frame: the strength of the transverse field, ≥ 0 |
+| `B_azimuth` | `units` attribute `deg` or `rad`, **required** | observer's frame: direction of the transverse field on the sky, counterclockwise as the observer sees it from the image of the +x axis; disambiguated |
+
+The observer's-frame field is what an inversion of off-centre profiles returns; HSEMHS rotates it to the local frame with
+the run's `[view]` μ and azimuth (`los_to_local`, [Viewing angle](modes.md#viewing-angle)), so the solver works in the local frame and the
+output has `Bx`, `By`, `Bz`; it then also writes the field back in the observer's frame (`B_los`, `B_perp`,
+`B_azimuth_deg`), and its attribute `field_input` records which was given (`local` or `los`). The figure in
+[Viewing angle](modes.md#viewing-angle) shows the two sets of axes. A file with both sets, or an incomplete set, is refused.
+
 The names of the x and y datasets can be changed with `input.x` and `input.y`; the other names are fixed. The spacing dx,
 dy is taken from the first interval, and x, y are periodic. The vertical axis need not be uniform.
 
 !!! warning
-    T must be in K and B in tesla. A field in gauss is read as 10⁴ times too strong; nothing detects this.
+    T must be in K, and `B_x`, `B_y`, `B_z` in tesla: a field in gauss is read as 10⁴ times too strong, and nothing detects
+    this. `B_los` and `B_perp` honour a `units` attribute.
 
 Example: `IO/tau252/input_eos_mu1.0.nc`, 252 × 252 pixels × 95 levels from log τ = −8 to 1.4, built from a Bifrost
 snapshot by `scripts/inputs/make_tau_input.jl`.

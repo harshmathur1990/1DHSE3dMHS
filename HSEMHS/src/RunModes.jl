@@ -52,14 +52,19 @@ function tau_setup(cfg, tag, mode::Symbol)
                           poisson = poisson, logf = logm0, view = vw)
     par = ws.par
     logm(s) = rprint(par, @sprintf("[%7.1fs] %s: %s", time() - t0, tag, s))
-    _, _, _, T, Bx, By, Bz = PoissonTau.read_tau_input(par, path; xname = cfg.input.x, yname = cfg.input.y)
+    _, _, _, T, Bx, By, Bz = PoissonTau.read_tau_input(par, path; xname = cfg.input.x, yname = cfg.input.y, mu = vw.mu,
+                                                       azimuth_deg = vw.azimuth_deg)
+    frame = h5open(f -> haskey(f, "B_los") ? :los : :local, path)            # read_tau_input has checked the field datasets
     logm(@sprintf("input %s: %d levels %s %.2f … %.2f, %d × %d columns, dx %.2f km, g %.2f; ranks %d (x slabs), threads %d",
                   path, nt, axname, lt[1], lt[end], NX, NY, dx / 1e3, g, par.nranks, Threads.nthreads()))
     vw.mu == 1.0 || logm(@sprintf("view: μ %.4f (θ %.2f°), azimuth %.1f°, geometry %s; %s is along the line of sight",
                                     vw.mu, acosd(vw.mu), vw.azimuth_deg, vw.geometry, mass ? "m" : "τ"))
+    frame == :los && logm(@sprintf("field: B_los, B_perp, B_azimuth (observer's frame) rotated to the local frame of μ %.4f, azimuth %.1f°",
+                                   vw.mu, vw.azimuth_deg))
     io, io_why = hdf5_io(par, cfg.output, cfg.run.output)
     logm(hdf5_io_line(io, io_why))
-    return (; ws, par, logm, mass, lt, x, y, T, Bx, By, Bz, dx, dy, g, tab, t0, path, table_file = eos_table_path(cfg), view = vw, io)
+    return (; ws, par, logm, mass, lt, x, y, T, Bx, By, Bz, dx, dy, g, tab, t0, path, table_file = eos_table_path(cfg), view = vw, io,
+            field_frame = frame)
 end
 
 """log10 τ500 (`mass`: log10 m [kg m⁻²]), x and y [m] of a τ-grid or column-mass input (`PoissonTau.read_tau_input`)."""
@@ -94,11 +99,15 @@ function write_tau_grid(s, out, lt, z, lnP, attrs; logtau = nothing, zt1m = noth
              "$grp/T" => xyz_of(s.T), "$grp/Bx" => xyz_of(s.Bx), "$grp/By" => xyz_of(s.By),
              "$grp/Bz" => xyz_of(s.Bz), "$grp/z_tau1_m" => zt1]
     s.mass && push!(slabs, "$grp/logtau500" => xyz_of(logtau))
+    if s.field_frame == :los                               # the field also in the frame it was given in
+        lo, pe, ch = local_to_los(s.Bx, s.By, s.Bz, s.view.mu, s.view.azimuth_deg)
+        push!(slabs, "$grp/B_los" => xyz_of(lo), "$grp/B_perp" => xyz_of(pe), "$grp/B_azimuth_deg" => xyz_of(rad2deg.(ch)))
+    end
     small = ["$grp/$(s.mass ? "log10m" : "logtau500")" => lt, "coords/x_m" => s.x, "coords/y_m" => s.y]
     a = Dict{String,Any}("input" => abspath(s.path), "eos_table" => abspath(s.table_file), "eos_model" => eos_model(s.tab),
-                         "g" => s.g, "mpi_ranks" => s.par.nranks, "threads" => Threads.nthreads(), "hdf5_io" => String(s.io),
+                         "g" => s.g, "field_input" => String(s.field_frame), "mpi_ranks" => s.par.nranks, "threads" => Threads.nthreads(), "hdf5_io" => String(s.io),
                          "units" => s.mass ? "SI: log10m of m in kg m-2, z m, Pgas Pa, rho kg m-3, T K, B T; arrays Julia (x, y, m), h5py (m, y, x)" :
-                                    "SI: z m, Pgas Pa, rho kg m-3, T K, B T; arrays Julia (x, y, τ), h5py (τ, y, x)")
+                                    "SI: z m, Pgas Pa, rho kg m-3, T K, B T (B_azimuth_deg in degrees); arrays Julia (x, y, τ), h5py (τ, y, x)")
     merge!(a, attrs)
     merge!(a, view_attrs(s.view))
     coop_write(s.par, out, slabs, small, a; io = s.io)
