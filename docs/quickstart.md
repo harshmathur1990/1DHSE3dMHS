@@ -71,7 +71,8 @@ echo "exit code $?"
 ```
 
 Here 8 MPI ranks with 8 threads each, one rank per memory domain of a 64-core node; on a laptop use `-n 1` and `-t` the
-number of cores. A 252 × 252 map with 95 levels takes about a minute on one node. See [Running](running.md).
+number of cores. A 252 × 252 map with 95 levels takes 1.5–3.6 min on one such node (column HSE alone about 1 min). See
+[Running](running.md).
 
 ## 4. Check that it converged
 
