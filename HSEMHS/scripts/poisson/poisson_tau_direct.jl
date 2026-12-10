@@ -363,8 +363,8 @@ function read_input(infile, crop)
     end
 end
 
-"""MHS_CHECK = 1: adjoint test ⟨Jv, r⟩ = ⟨v, Jᵀr⟩ and J v against central differences of the residual (those also
-move L through the heights, which the Jacobian holds fixed)."""
+"""MHS_CHECK = 1: adjoint test ⟨Jv, r⟩ = ⟨v, Jᵀr⟩ and J v against central differences of the residual (those always
+move L through the heights; the Jacobian does so too unless MHS_DLORENTZ = 0)."""
 function check_jacobian(pr::TP, u, c)
     n1, ny, nx, kc, nt = pr.n1, pr.ny, pr.nx, pr.kc, pr.nt
     v = randn(n1, ny, nx) .* 1e-3; v[1, :, :] .= randn(ny, nx) .* 1e3
