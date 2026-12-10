@@ -1,0 +1,193 @@
+# Configuration
+
+A run is described by one TOML file, passed to `scripts/run.jl`. Every key has a default except those marked
+**required**; a key that is not given takes its default. Unknown sections or keys are rejected with an error, which
+catches typos. Ready-made configs for every mode are in `HSEMHS/config/modes/`.
+
+Relative paths (`input.file`, `run.output`, `eos.table_file`, …) resolve from the **working directory** of the run
+(`HSEMHS/`), not from the location of the TOML file.
+
+A minimal config:
+
+```toml
+[run]
+mode = "column-hse-ltau"
+output = "out/my_map_colhse.h5"
+
+[input]
+file = "../IO/my_map.nc"
+
+[physics]
+g = 274.0
+```
+
+The *Modes* column below says which modes read a key: **τ** = `column-hse-ltau`, `mhs-poisson-ltau`;
+**m** = `column-hse-logm`, `mhs-poisson-logm`; **z** = `column-hse-z`, `mhs-poisson-z`; **full** = `full-mhs-z`;
+**all** = every mode.
+
+## `[run]`
+
+| Name | Default | Modes | Description |
+|---|---|---|---|
+| `mode` | **required** | all | One of `column-hse-ltau`, `mhs-poisson-ltau`, `column-hse-logm`, `mhs-poisson-logm`, `column-hse-z`, `mhs-poisson-z`, `full-mhs-z`; and the utility modes `eos_table`, `gate0`, `screening` (and the legacy aliases `column_hse` = `column-hse-z`, `mhs`). |
+| `output` | **required** | all | Output HDF5 file. For `full-mhs-z`, a directory. |
+| `overwrite` | `false` | all but full | Replace an existing output. An invalid run never replaces a file (see [Exit codes](running.md#exit-codes)). |
+| `debug` | `false` | `column-hse-z` | Check that every MPI call is made from the main thread. |
+
+## `[input]`
+
+| Name | Default | Modes | Description |
+|---|---|---|---|
+| `file` | **required** | all | Input HDF5/netCDF4 file ([Input files](input.md)). |
+| `temperature` | `"temperature"` | z | Name of the temperature dataset. Fixed to `temperature` on τ and mass grids. |
+| `bx`, `by`, `bz` | `"B_x"`, `"B_y"`, `"B_z"` | z | Names of the field datasets. Fixed on τ and mass grids. |
+| `x`, `y` | `"x"`, `"y"` | all | Names of the horizontal coordinate datasets. |
+| `z` | `"z"` | z | Name of the height dataset. |
+| `crop_z_m` | `[]` | z | `[zmin, zmax]` in m: keep only these levels. Empty: all. |
+| `resample` | `"none"` | z | Recorded in the output; no resampling is done. |
+| `sigma_x`, `sigma_y`, `sigma_z` | `""` | — | Not used. |
+| `resample_dz_m` | `0.0` | — | Not used. |
+
+## `[physics]`
+
+| Name | Default | Modes | Description |
+|---|---|---|---|
+| `g` | `"from_input"` | all | Surface gravity [m s⁻²], or `"from_input"` to read the input attribute `gravity_m_s2`. Use `274.0` for the Sun. |
+
+## `[eos]`
+
+| Name | Default | Modes | Description |
+|---|---|---|---|
+| `table_file` | `"cache/eos_table_fullz.h5"` | all | The EOS and opacity table ([Installation](installation.md#the-equation-of-state-table)). |
+| `model` | `"lte"` | all | `lte` (Wittmann). `nlte` (experimental): the hydrogen ionisation of non-equilibrium Bifrost runs, from `nlte_table_file`. |
+| `nlte_table_file` | `"cache/eos_table_nlte.h5"` | all | Table used when `model = "nlte"`. |
+| `lib` | `"deps/witt/libwitt"` | — | Not used; the EOS library is built and loaded by WittBifrostEOS. |
+| `pf_file` | `"../wittman-eos/pf_Kurucz.input"` | all | Partition functions; checked against the table. |
+| `nlte_correction` | built-in | `eos_table` | The NLTE correction used to build an NLTE table. |
+| `build_if_missing` | `false` | — | Not used; build the table with `mode = "eos_table"`. |
+| `prec`, `maxit` | `1e-10`, `5000` | `eos_table` | Accuracy and iteration limit of the EOS solution at each table node. |
+| `abundances` | `"wittmann_default"` | `eos_table` | Element abundances. |
+| `dlog10T`, `dlog10P` | `0.002`, `0.02` | `eos_table` | Table spacing in log₁₀ T and log₁₀ P. |
+| `logP_range` | `[]` | `eos_table` | `[lo, hi]` of log₁₀(P/Pa) covered; empty: from the `gate0` envelope. |
+| `envelope_from` | `"reports/gate0_bifrost385.h5"` | `eos_table` | The `gate0` output giving the T (and P) range. |
+| `validate_points` | `1000000` | `eos_table` | Random points at which the table is checked against the direct EOS. |
+| `refine_max_levels` | `5` | `eos_table` | Largest number of local refinement levels of the table grid. |
+
+## `[tau_grid]`
+
+| Name | Default | Modes | Description |
+|---|---|---|---|
+| `align` | `"ptot"` | τ, m | How the columns are placed relative to each other: `ptot` makes P + B²/2μ₀ equal at one height (magnetic tension neglected); `none` puts z = 0 at log τ = 0 (log₁₀ m = 0) in every column. A global gauge then sets the mean z(τ₅₀₀ = 1) to zero. |
+
+## `[poisson]`
+
+Settings of the force-balance solvers. Those marked τ apply to `mhs-poisson-ltau` and `mhs-poisson-logm`; those marked z
+to `mhs-poisson-z`.
+
+| Name | Default | Modes | Description |
+|---|---|---|---|
+| `logtau_cut` | `-4.0` | τ | Levels with log₁₀ τ₅₀₀ ≥ this are solved; above it the layers stay hydrostatic. |
+| `logm_cut` | `-0.5` | m | The same on the mass axis, log₁₀(m / kg m⁻²). |
+| `cut_frame` | `"vertical"` | τ, m | `vertical`: the cut is at vertical depth (on the line of sight at `logtau_cut` − log₁₀ μ); `los`: on the line-of-sight axis. |
+| `z_cut_m` | `1.0e6` | z | Heights z ≤ this [m] are solved; column HSE above. |
+| `max_steps` | `0` | τ, m, z | Outer Gauss–Newton steps; 0 means the mode default (25 on τ and mass grids, 100 on the height grid). |
+| `stop` | `"gn"` | τ, m | `gn`: stop when the predicted relative decrease of a step is below `gn_tol` on `gn_consec` steps, confirmed at the returned state; `phi`: the rule of `rtol`, `n_consec`. |
+| `gn_tol` | `1.0e-3` | τ, m | Tolerance of the `gn` rule. |
+| `gn_consec` | `2` | τ, m | Consecutive steps for the `gn` rule. |
+| `rtol` | `1.0e-4` | τ, m, z | `phi` rule: relative decrease ΔΦ/Φ below this … |
+| `n_consec` | `3` | τ, m, z | … on this many consecutive steps. |
+| `cg_tol` | `1.0e-3` | τ, m, z | Relative tolerance of each conjugate-gradient solve (`forcing = "fixed"`). |
+| `cg_maxit` | `80` | τ, m, z | Iteration limit of each conjugate-gradient solve (`forcing = "fixed"`). |
+| `forcing` | `"fixed"` | τ, m | Accuracy of the linear solves: `fixed` (`cg_tol`, `cg_maxit`) or `ew` (Eisenstat–Walker tolerance in [`eta_min`, `eta_max`], at most `cg_cap` iterations). |
+| `eta_min`, `eta_max` | `0.005`, `0.1` | τ, m | Range of the `ew` tolerance. |
+| `cg_cap` | `200` | τ, m | Iteration limit with `forcing = "ew"`. |
+| `precond` | `"fourier"` | τ, m | Preconditioner: `fourier` (one per horizontal Fourier mode, from layer medians), `block` (exact column blocks), `hybrid` (blocks plus low-wavenumber Fourier, `klow`), `switch` (`fourier`, then `block` once a solve reaches its iteration limit; faster on strong fields, about 1.5 GB more per rank). |
+| `klow` | `8` | τ, m | Wavenumbers treated by Fourier in `hybrid`. |
+| `lm` | `"alpha"` | τ, m | Update of the Levenberg–Marquardt damping: `alpha` (from the step scale), `gain` (gain ratio), `fixed`. |
+| `lm_mu0` | `0.0` | τ, m | Initial damping. |
+| `damping` | `"reg"` | τ, m | `reg` (horizontal regularisation) or `marquardt` (needs `block` or `hybrid`). |
+| `dc_cap_m` | `3.0e5` | τ, m | Largest change of a column's height in one step [m]; the whole step is scaled down to respect it. |
+| `qual_maxit` | `400` | τ, m | Conjugate-gradient budget of the check that confirms the stop. |
+| `anchor_w` | `1.0` | z | Weight of the term fixing the mean ln P on the bottom plane. |
+| `horiz_weight` | `1.0` | τ, m | Factor on the weights of the horizontal residuals (sensitivity tests). |
+| `lnp_bound` | `0.0` | τ, m | Diagnostic: > 0 keeps every solved ln P within ± this of the start. |
+| `cut_dlnp` | `0.0` | τ, m | Diagnostic: added to the starting ln P on the cut level and below. |
+
+The faster settings used for the benchmarks are `lm = "gain"`, `forcing = "ew"`, `precond = "switch"`.
+
+## `[view]`
+
+| Name | Default | Modes | Description |
+|---|---|---|---|
+| `mu` | `1.0` | all but full | cos θ of the line of sight, 0 < μ ≤ 1. |
+| `azimuth_deg` | `0.0` | all but full | Azimuth φ of the line of sight, from +x toward +y, in degrees. |
+| `geometry` | `"plane_parallel"` | all but full | `plane_parallel` or `inclined` ([Viewing angle](modes.md#viewing-angle)). |
+
+## `[column_hse]`
+
+| Name | Default | Modes | Description |
+|---|---|---|---|
+| `P_ref` | **required** (z) | z | Pressure [Pa] at the anchor of every column, or `"from_input"` (attribute `P_ref_Pa`). |
+| `anchor` | `"bottom"` | z | Where `P_ref` is imposed: `bottom`, `top`, or `height` (at `z_ref_m`). |
+| `z_ref_m` | `0.0` | z | Anchor height [m] for `anchor = "height"`. |
+| `n_sub` | `4` | z | Initial RK4 substeps per interval. |
+| `adapt` | `true` | z | Double the substeps until the result changes by less than `rk_tol`. |
+| `rk_tol` | `1e-6` | z | Tolerance in ln P of the substep doubling. |
+| `n_sub_max` | `64` | z | Largest number of substeps. |
+
+## `[tau]`
+
+| Name | Default | Modes | Description |
+|---|---|---|---|
+| `top` | `"exp_tail"` | z | τ at the top level: `exp_tail` (χ₁ H_χ, from the extinction scale height of the top two levels), `half_cell` (½ χ₁ Δz), `zero`. |
+| `H_max_m` | `5.0e6` | z | Largest scale height accepted by `exp_tail` [m]; otherwise `half_cell`. |
+| `mu` | `1.0` | z | Deprecated: use `view.mu`. |
+
+## `[parallel]`
+
+| Name | Default | Modes | Description |
+|---|---|---|---|
+| `px`, `py` | `0`, `0` | `column-hse-z` | Ranks along x and y (0: chosen automatically). The other modes split x only. |
+
+## `[output]`
+
+| Name | Default | Modes | Description |
+|---|---|---|---|
+| `parallel_hdf5` | `false` | all but full | Write with collective MPI-IO when there is more than one rank, HDF5 has MPI-IO, and the output is on a file system in `parallel_fs`; otherwise rank 0 creates the file and the ranks write in turn. |
+| `parallel_fs` | `["lustre", "gpfs", "beegfs", "pvfs2", "orangefs", "panfs", "wekafs"]` | all but full | File-system types counted as parallel. |
+| `compression` | `4` | `column-hse-z` | Deflate level of the output. |
+
+## `[full_mhs]`
+
+Read by `full-mhs-z` only.
+
+| Name | Default | Description |
+|---|---|---|
+| `run` | `"run"` | `run`, or `smoke` (a 42 × 42 grid that runs every code path in minutes). |
+| `wall_hours` | `24.0` | Wall-time limit. |
+| `ckpt_hours` | `1.0` | Interval between checkpoints. |
+| `init_iter` | `3000` | Iterations of the initial vector-potential fit. |
+| `restart` | `""` | Checkpoint to resume from. |
+| `sigma_rel` | `0.0` | Field penalty scale σ_B = `sigma_rel` · |B| ⊕ 5 G. |
+| `trust_region` | `false` | Trust-region steps instead of a line search. |
+| `stop` | `"phi"` | `phi`: \|ΔΦ\|/Φ < `phi_rtol` on 3 accepted steps; `dz`: change of z(τ = 1). |
+| `phi_rtol` | `1.0e-6` | Tolerance of the `phi` rule. |
+
+## Utility and legacy sections
+
+`[gate0]` configures `mode = "gate0"`, the audit of a raw Bifrost cube that gives the T and P envelope of the EOS table:
+`crop_z_m` `[-0.5e6, 3.0e6]`, `stride` `4`, `target_heights_m` `[3.0e6, 2.0e6, 1.5e6, 1.0e6, 0.5e6, 0.0, -0.5e6]`,
+`P_top` `0.1`, `sigma_rel` `0.05`, `sigma_floor_T` `5.0e-4`, `ell_factor` `2.0`, and the dataset names `pressure`
+(`"gas_pressure"`), `density` (`"density"`), `vx`, `vy`, `vz` (`"velocity_x"`, …).
+
+`[screening]` configures `mode = "screening"`, a force-budget report of a `column-hse-z` output: `colhse_file` `""`,
+`ell_factor` `2.0`, `write_maps` `false`.
+
+`[mhs]` configures the legacy mode `mhs` (an earlier joint pressure-and-field solver; use `full-mhs-z`). Its keys and
+defaults: `anchor_plane` `"bottom"`, `P_ref` (**required** for `mhs`), `data_kind` `"real"`, `sigma_B` `"synthetic"`,
+`sigma_rel` `0.05`, `sigma_floor_T` `5.0e-4`, `lambda_D` `1.0`, `lambda_S` `1.0e-3`, `lambda_U` `1.0e-6`, `lambda_Uz` `0.0`,
+`lambda_Q` `1.0`, `data_on_faces` `true`, `collapse_du` `3.0`, `xtol_rel` `1.0e-3`, `xtol_window` `100`,
+`lorentz_bfirst` `1.0`, `b_first_iter` `2000`, `lambda_F` `"discrepancy"`,
+`lambda_F_grid` `[1e-4, 1e-3, 1e-2, 1e-1, 1.0, 1e1, 1e2, 1e3, 1e4]`, `bisect_ratio` `1.5`, `lbfgs_m` `10`, `max_iter` `5000`,
+`gtol_rel` `1.0e-6`, `ftol_rel` `1.0e-10`, `ftol_window` `20`, `ls_c1` `1.0e-4`, `ls_c2` `0.9`, `ls_max_evals` `20`,
+`tol_rms` `"auto"`, `tol_p99` `"auto"`, `init` `"column_hse"`, `checkpoint_every` `200`, `restart_from` `""`.
