@@ -19,3 +19,14 @@ mhs_eos_mu1.0 EXIT 0 end 2026-12-10T00:31:19+01:00
 mhs_logm_mu1.0 EXIT 0 end 2026-12-10T00:32:43+01:00
 mhs_m3d_mu1.0 EXIT 0 end 2026-12-10T00:34:09+01:00
 mhs_pert_large_s1 EXIT 0 end 2026-12-10T00:35:46+01:00
+mhs_pert_large_s2 EXIT 0 end 2026-12-10T00:37:22+01:00
+mhs_pert_large_s3 EXIT 0 end 2026-12-10T00:38:56+01:00
+mhs_pert_small_s1 EXIT 0 end 2026-12-10T00:40:31+01:00
+mhs_pert_small_s2 EXIT 0 end 2026-12-10T00:42:05+01:00
+mhs_pert_small_s3 EXIT 0 end 2026-12-10T00:43:38+01:00
+mhs_w0.1 EXIT 0 end 2026-12-10T00:45:07+01:00
+mhs_w10 EXIT 0 end 2026-12-10T00:46:51+01:00
+mhspp_eos_mu0.5_az0 EXIT 0 end 2026-12-10T00:48:24+01:00
+diag EXIT 0
+diag B0 EXIT 0
+ALLDONE
