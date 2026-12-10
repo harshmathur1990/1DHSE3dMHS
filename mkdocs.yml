@@ -1,0 +1,74 @@
+site_name: HSEMHS
+site_description: Hydrostatic and magnetohydrostatic solar atmospheres from a given temperature and magnetic field
+repo_url: https://github.com/harshmathur1990/HSEMHS
+edit_uri: blob/main/docs/
+
+docs_dir: docs
+exclude_docs: |
+  *.sh
+  *.py
+  *.tex
+  requirements.txt
+  __pycache__/
+
+hooks:
+  - docs/hooks.py
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.footer
+    - toc.follow
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Light mode
+
+nav:
+  - Introduction: index.md
+  - Getting started:
+      - Installation: installation.md
+      - Quick start: quickstart.md
+  - User guide:
+      - The modes: modes.md
+      - Input files: input.md
+      - Configuration: configuration.md
+      - Running: running.md
+      - Output files: output.md
+      - Reading output in Python: python.md
+      - Calling from Julia: embedding.md
+  - Known limitations: limitations.md
+  - Derivations and implementation: documents.md
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.superfences
+  - pymdownx.highlight
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js
+
+validation:
+  links:
+    anchors: warn
