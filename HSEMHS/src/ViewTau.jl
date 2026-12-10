@@ -121,3 +121,52 @@ function inclined_tau_vjp!(chibar, taubar, par::ParCtx, chi, z, dx, dy, mu, t, t
     chibar .+= shear_levels_t(par, shbar, z, dx, dy, t, 1.0)
     return chibar
 end
+
+# ---------------------------------------------------------------------------------------------------------------------
+# the field in the observer's frame
+# ---------------------------------------------------------------------------------------------------------------------
+
+"""
+Unit vectors of a view (μ, φ = `azimuth_deg`) in the local frame: `n` toward the observer, n = (sin θ cos φ, sin θ sin φ,
+cos θ), along which the rays x = ξ + t_x z, y = η + t_y z rise; `e1` the image of the local +x axis on the sky (the plane
+normal to n); `e2` = n × e1, 90° counterclockwise from e1 as the observer sees the sky. μ = 1: x̂, ŷ, ẑ.
+"""
+function sky_basis(mu::Real, azimuth_deg::Real)
+    0 < mu <= 1 || invalid("view mu must satisfy 0 < μ ≤ 1, got $mu")
+    s, c = sqrt(1 - mu^2), Float64(mu)
+    n = (s * cosd(azimuth_deg), s * sind(azimuth_deg), c)
+    p = (1 - n[1]^2, -n[1] * n[2], -n[1] * n[3])                 # x̂ − (x̂·n) n
+    a = sqrt(p[1]^2 + p[2]^2 + p[3]^2)
+    e1 = p ./ a
+    e2 = (n[2] * e1[3] - n[3] * e1[2], n[3] * e1[1] - n[1] * e1[3], n[1] * e1[2] - n[2] * e1[1])
+    return n, e1, e2
+end
+
+"""
+    los_to_local(Blos, Bperp, azimuth, mu, azimuth_deg) -> (Bx, By, Bz)
+
+The field an inversion of off-centre profiles gives, in the observer's frame, in the local frame of the view (μ,
+φ = `azimuth_deg`, as `[view]`): x, y horizontal, z vertical. `Blos` is the component along the line of sight, positive
+toward the observer; `Bperp` ≥ 0 the strength of the transverse field; `azimuth` [rad] its direction on the sky,
+counterclockwise (as the observer sees it) from the image of the local +x axis, disambiguated. B = Blos n +
+Bperp (cos χ e1 + sin χ e2) (`sky_basis`). Elementwise on scalars or arrays of one shape. μ = 1: Bx = Bperp cos χ,
+By = Bperp sin χ, Bz = Blos.
+"""
+function los_to_local(Blos, Bperp, azimuth, mu::Real, azimuth_deg::Real)
+    n, e1, e2 = sky_basis(mu, azimuth_deg)
+    b(i) = @. Blos * n[i] + Bperp * (cos(azimuth) * e1[i] + sin(azimuth) * e2[i])
+    return b(1), b(2), b(3)
+end
+
+"""
+    local_to_los(Bx, By, Bz, mu, azimuth_deg) -> (Blos, Bperp, azimuth)
+
+The inverse of `los_to_local`: the field of the local frame as the observer of the view sees it; `azimuth` [rad] in
+(−π, π].
+"""
+function local_to_los(Bx, By, Bz, mu::Real, azimuth_deg::Real)
+    n, e1, e2 = sky_basis(mu, azimuth_deg)
+    p(e) = @. Bx * e[1] + By * e[2] + Bz * e[3]
+    b1, b2 = p(e1), p(e2)
+    return p(n), hypot.(b1, b2), atan.(b2, b1)
+end

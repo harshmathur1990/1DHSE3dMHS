@@ -14,8 +14,9 @@ Shapes are as h5py reports them; **the vertical axis is first, top level first**
 | `tau_grid/Pgas` | `(ntau, ny, nx)` | Pa | Gas pressure |
 | `tau_grid/rho` | `(ntau, ny, nx)` | kg m⁻³ | Mass density, from the EOS |
 | `tau_grid/T` | `(ntau, ny, nx)` | K | Temperature (the input) |
-| `tau_grid/Bx`, `By`, `Bz` | `(ntau, ny, nx)` | T | Field (the input) |
+| `tau_grid/Bx`, `By`, `Bz` | `(ntau, ny, nx)` | T | Field in the local frame (the input, or rotated from the observer's frame) |
 | `tau_grid/z_tau1_m` | `(ny, nx)` | m | Height of τ₅₀₀ = 1 |
+| `tau_grid/B_los`, `B_perp`, `B_azimuth_deg` | `(ntau, ny, nx)` | T, T, degrees | Only when the input gave the field in the observer's frame: the same field in that frame, as in the input |
 | `coords/x_m`, `coords/y_m` | `(nx,)`, `(ny,)` | m | Pixel positions (footprints for μ < 1) |
 
 ## Column-mass grid
@@ -34,6 +35,7 @@ and `z_m`, `Pgas`, `rho`, `T`, `Bx`, `By`, `Bz`, `z_tau1_m` as on the τ grid.
 | Attribute | Description |
 |---|---|
 | `mode`, `input`, `eos_table`, `eos_model`, `g` | What was run, on what |
+| `field_input` | `local` (the input gave `B_x`, `B_y`, `B_z`) or `los` (`B_los`, `B_perp`, `B_azimuth`) |
 | `align` | `tau_grid.align` |
 | `view_mu`, `view_azimuth_deg`, `view_geometry`, `view_tx`, `view_ty` | Line of sight; (t_x, t_y) = tan θ (cos φ, sin φ) |
 | `mpi_ranks`, `threads`, `hdf5_io` | Layout of the run |

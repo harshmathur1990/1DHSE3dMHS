@@ -245,9 +245,12 @@ The tables are not in git (249 MB and 1.7 GB, above GitHub's 100 MB file limit);
   `temperature`, `B_x`, `B_y`, `B_z` with `units` attributes (m/km/cm/Mm; K; T/G) and `DIMENSION_LIST` dimension scales
   (netCDF4 style); h5py shape (x, y, z). Periodicity from the global attributes `periodic_x/_y` or `period_x_m/_y_m`.
   `P_ref = "from_input"` reads `P_ref_Pa`; `physics.g = "from_input"` reads `gravity_m_s2`.
-* **τ grid** (τ modes): `log10tau500` (n_τ, increasing, top first), `x` (NX), `y` (NY), `temperature`, `B_x`, `B_y`,
-  `B_z`, h5py shape (x, y, τ). Units: `x`, `y` honour a `units` attribute; **T and B are read as K and T without
-  conversion**, and their dataset names are fixed (`input.temperature`, `input.bx` … are not used by these modes).
+* **τ grid** (τ modes): `log10tau500` (n_τ, increasing, top first), `x` (NX), `y` (NY), `temperature`, and the field,
+  h5py shape (x, y, τ). The field is either `B_x`, `B_y`, `B_z` in the local frame or, as an inversion of off-centre
+  profiles gives it, `B_los` (toward the observer), `B_perp` (≥ 0) and `B_azimuth` (units attribute `deg` or `rad`;
+  counterclockwise on the sky from the image of +x; disambiguated), which the reader rotates to the local frame of
+  `[view]` (`los_to_local`; output attribute `field_input`). Units: `x`, `y`, `B_los` and `B_perp` honour a `units`
+  attribute; **T and B_x, B_y, B_z are read as K and T without conversion**, and the dataset names are fixed (`input.temperature`, `input.bx` … are not used by these modes).
   The code checks that log τ is non-decreasing and takes dx, dy from the first spacing; it assumes but does not verify
   strictly increasing, uniform coordinates. The file has no attributes, so set a numeric `physics.g`.
 * **Column-mass grid** (logm modes): the τ-grid layout with `log10m` (n_m, increasing, top first) in place of
@@ -395,9 +398,11 @@ on it.
 
 **τ-grid input contract (μ < 1; the column-mass modes the same, with log₁₀ m_LOS).** One line of sight per pixel: T and B on a common log₁₀ τ_LOS axis (what an inversion of
 off-centre Stokes profiles returns), on a **regular, deprojected footprint grid** in the local solar frame (x, y in metres;
-dx, dy are footprint spacings: a sky pixel p becomes p perpendicular to the tilt and p/μ along it). B is B_x, B_y, B_z in
-the local frame (z vertical), already disambiguated. The footprint is where the ray meets the gauge surface mean
-z(τ_LOS = 1) = 0. Resampling sky pixels and transforming the field are the caller's job. μ = 1 is exactly the vertical view
+dx, dy are footprint spacings: a sky pixel p becomes p perpendicular to the tilt and p/μ along it; with image axes along
+and across the tilt and μ nearly constant the image grid is already regular, and only a rotated or very large field of view
+needs interpolating). B is B_x, B_y, B_z in the local frame, or B_los, B_perp, B_azimuth in the observer's frame, which the
+reader rotates (see the τ-grid input contract above); either way disambiguated. The footprint is where the ray meets the
+gauge surface mean z(τ_LOS = 1) = 0. μ = 1 is exactly the vertical view
 (bitwise, any geometry).
 
 **Geometries.** `plane_parallel`: every column vertical, τ_LOS = τ_vertical/μ (the RH 1.5-D convention).

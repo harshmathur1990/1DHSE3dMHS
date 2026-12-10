@@ -18,7 +18,9 @@
 
 * On the τ and mass grids T and B are read in K and tesla **without unit conversion**.
 * A column-mass axis in g cm⁻² must carry `units = "g cm-2"`; otherwise every pressure is ten times too high.
-* For μ < 1, the input must already be one ray per pixel on a deprojected footprint grid, with B in the local frame.
+* For μ < 1, the input must be one ray per pixel on a regular footprint grid; a field of view rotated relative to the tilt,
+  or one over which μ varies, must be interpolated onto such a grid first. The field may be given in the observer's frame
+  (`B_los`, `B_perp`, `B_azimuth`), already disambiguated.
 
 ## Solver
 

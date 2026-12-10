@@ -49,5 +49,15 @@ in `res` have the shape `(vertical, ny, nx_rank)`.
 | `start = :previous` | `mhs-poisson-ltau`, `-logm`: start from the last solution of this workspace, corrected for the change of the column HSE (a warm start for inversion loops). Default `:column_hse`. |
 | `lnne` | Column modes on the height and τ grids: take the electron density as given; P and ρ follow from (T, nₑ) through the EOS with no hydrostatic integration. |
 
+## A field in the observer's frame
+
+`solve_embedded!` takes the field in the local frame. For a field as an inversion returns it,
+
+```julia
+Bx, By, Bz = los_to_local(Blos, Bperp, azimuth, mu, azimuth_deg)    # azimuth in radians; local_to_los is the inverse
+```
+
+with the conventions of [Input files](input.md#optical-depth-grid) and the workspace's view.
+
 Derivatives of the result with respect to T and B (adjoints and tangents) are also available; see the implementation
 documents in [Documents](documents.md).
