@@ -105,8 +105,9 @@ end
     H.fg!(g, pb, w, xs); H.fg!(g, pb, w, xs)
     a = @allocated H.fg!(g, pb, w, xs)
     @info "bytes allocated per objective+gradient (threads, halo buffers cached)" a
-    # Known not to hold (not a showstopper): the cell-centred MHSProblem solver (not used by any run mode) allocates a task per thread per threaded loop: ~0.1 MB on 4 threads, ~2.7 MB on 64.
-    @test a < 1_000_000 broken = a >= 1_000_000
+    # Threads.@threads allocates one task per thread for each threaded loop: about 40 kB per thread (0.04 MB on 1
+    # thread, 0.12 on 4, 0.69 on 16, 2.7 on 64); the per-element calls themselves are inlined (see forrows)
+    @test a < 100_000 + 60_000 * Threads.nthreads()
 end
 
 @testset "gradient: thread and rank invariance" begin

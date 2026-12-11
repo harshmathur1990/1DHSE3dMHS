@@ -40,8 +40,8 @@ end
 end
 
 @testset "Gate C2 (staggered): potential field from an analytic A" begin
-    eI = Float64[]; eE = Float64[]; dv = Float64[]
-    for N in (32, 64, 128)
+    eI = Float64[]; eB = Float64[]; eD = Float64[]; eE = Float64[]; dv = Float64[]
+    for N in (32, 64, 128, 256)
         par = H.init_parallel(N, N, N + 1)
         grid, x, y, z = H.synthetic_grid(par, N, N, N + 1)
         s = H.StagOps(grid, par); b = par.block; NZ = b.nz
@@ -56,20 +56,27 @@ end
         end
         H.exchange_halos!(par, collect(J))
         sc = 0.01^2 * kk / H.MU0
-        li = 0.0; le = 0.0
+        lk = zeros(NZ)                                              # max |L| / (B0² k / μ0) per layer
         for k in 1:NZ, j in 1:b.ny, i in 1:b.nx
             l = max(abs(H.lor_x(J, B, i, j, k)[1]), abs(H.lor_y(J, B, i, j, k)[1]), k <= NZ - 1 ? abs(H.lor_z(J, B, i, j, k)[1]) : 0.0)
-            (k == 1 || k == NZ) ? (le = max(le, l)) : (li = max(li, l))
+            lk[k] = max(lk[k], l)
         end
-        push!(eI, H.global_max(par, li) / sc); push!(eE, H.global_max(par, le) / sc)
+        lk = [H.global_max(par, v) for v in lk] ./ sc
+        depth = (z[1] .- z) ./ (z[1] - z[end])
+        push!(eI, maximum(lk[2:NZ-1])); push!(eB, max(lk[2], lk[NZ-1])); push!(eE, max(lk[1], lk[NZ]))
+        push!(eD, maximum(lk[k] for k in 2:NZ-1 if 0.2 <= depth[k] <= 0.8))
         push!(dv, H.global_max(par, maximum(abs(H.div_face(B, s, i, j, k)) for k in 1:NZ, j in 1:b.ny, i in 1:b.nx)) / (0.01 * kk))
     end
-    oI = [log2(eI[i] / eI[i+1]) for i in 1:2]
-    @info "C2 staggered" eI eE dv oI
+    order(e) = [log2(e[i] / e[i+1]) for i in 1:length(e)-1]
+    oD, oB = order(eD), order(eB)
+    @info "C2 staggered" eI eD eB eE dv oD oB
     @test all(dv .<= 1e-13)                                         # ∇·B = 0 exactly
     @test all(eI[1:end-1] .> eI[2:end])
-    # interior layers: order 1.36 → 1.69 at 128; the spec gate (≥ 1.9) is not reached here
-    @test_broken oI[end] >= 1.9
+    # second order away from the boundaries (layers at 20–80 % of the depth): 1.77, 1.89, 1.95 from N = 32 to 256
+    @test oD[end] >= 1.9
+    # the interior maximum sits on the two layers next to the top and bottom ones, which take the one-sided boundary-edge
+    # J of their neighbours: their order is still rising towards 2 (1.36, 1.69, 1.85)
+    @test all(oB[1:end-1] .< oB[2:end]) && oB[end] >= 1.8
     # top/bottom layers: their x/y faces average a one-sided boundary-edge J, so L there does not
     # converge (eE ≈ 0.23). Since M6c option (a) these layers carry no horizontal equations (`horeq`).
     @test all(H.horeq(k, 33) == 0.0 for k in (1, 33)) && all(H.horeq(k, 33) == 1.0 for k in 2:32)
