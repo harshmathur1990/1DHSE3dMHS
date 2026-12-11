@@ -49,7 +49,7 @@ function fill_owned!(g, f::AbstractArray{<:Real,3}, par::ParCtx)
         j = (jk - 1) % b.ny + 1
         k = (jk - 1) ÷ b.ny + 1
         @inbounds for i in 1:b.nx
-            f[i, j, k] = g(i, j, k)
+            f[i, j, k] = @inline g(i, j, k)          # inlined, as in `forrows`
         end
     end
     return f

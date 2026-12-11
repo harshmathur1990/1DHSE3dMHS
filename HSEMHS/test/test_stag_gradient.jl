@@ -162,8 +162,11 @@ end
     H.fg!(g, pb, w, xs); H.fg!(g, pb, w, xs)
     a = @allocated H.fg!(g, pb, w, xs)
     @info "staggered bytes allocated per objective+gradient" a
-    # Known not to hold (not a showstopper): the staggered SMHSProblem solver (not used by any run mode) allocates ~10-100 MB per call inside the threaded forrows/owned_map! loops; redefining forrows at run time with the same body removes most of it, cause not found (25 Nov 2026).
-    @test a < 2_000_000 broken = a >= 2_000_000
+    # What remains is Threads.@threads itself: one task per thread for each of the ~65 threaded loops, about 0.19 MB per
+    # thread (0.16 MB on 1 thread, 2.6 on 16, 12 on 64). Before the per-element calls in forrows, owned_map! and
+    # fill_owned! were inlined, a call could be compiled with boxed arguments and allocated the closure every time:
+    # 10–90 MB, varying from process to process (Dec 2026).
+    @test a < 400_000 + 250_000 * Threads.nthreads()
 end
 
 @testset "staggered gradient: thread and rank invariance" begin

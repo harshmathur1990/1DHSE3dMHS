@@ -41,7 +41,7 @@ function owned_map!(fun::F, y::Field, par::ParCtx) where {F}
     Threads.@threads :static for jk in 1:(b.ny*nk)
         j = (jk - 1) % b.ny + 1; k = kv[(jk-1)÷b.ny+1]
         @inbounds for i in 1:b.nx
-            y[i, j, k] = fun(i, j, k)
+            y[i, j, k] = @inline fun(i, j, k)          # inlined, as in `forrows`
         end
     end
     return y

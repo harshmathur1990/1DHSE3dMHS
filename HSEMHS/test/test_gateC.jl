@@ -89,7 +89,9 @@ end
     a_u = abs(H.checker_amp(par, w.u, ueq)); a_b = abs(H.checker_amp(par, xp[4], xeq[4]))
     @info "C3" a_u0 a_u a_b0 a_b status = r.status iters = r.iterations
     @test a_u <= 1e-3 * a_u0                                      # (b) decay by ≥ 10³ (pressure mode)
-    # (b) for B fails on the collocated scheme (null mode of the centred curl); this is the D9
-    # trigger, see reports/M4a_c3_remedies.md. The staggered scheme (M6) must pass it.
-    @test_broken a_b <= 1e-3 * a_b0
+    # (b) cannot hold for B on the collocated scheme: the checkerboard is a null mode of the centred curl, so nothing
+    # drives it down (1e-3 → 3.2e-4 in 1500 iterations). That is the D9 trigger (reports/M4a_c3_remedies.md) and why the
+    # run modes use the staggered scheme (M6), whose Gate C3 passes (test_gateC_staggered.jl). Checked here as the known
+    # behaviour of this comparison scheme: the mode is damped a little but survives.
+    @test 1e-3 * a_b0 < a_b < a_b0
 end

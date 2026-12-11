@@ -65,7 +65,12 @@ function StagOps(grid::Grid, par::ParCtx)
     return StagOps(dxc, dxf, dyc, dyf, copy(z), zf, hz, dzf, NZ)
 end
 
-"""Apply fun(i, j, k) at every owned (i, j) and every k in kr, threaded over (j, k) rows."""
+"""
+Apply fun(i, j, k) at every owned (i, j) and every k in kr, threaded over (j, k) rows. The call is inlined: compiled as a
+call, it could use the boxed calling convention, depending on whether `fun` had been compiled when this loop was (thread
+timing), and then every call heap-allocated the closure (2.5 KB for the objective's) and its Float64 result: 10–90 MB per
+staggered objective and gradient on a 16 × 14 × 15 grid, different in every process. `owned_map!` and `fill_owned!` alike.
+"""
 function forrows(fun::F, kr, par::ParCtx) where {F}
     b = par.block
     kv = collect(kr)
@@ -73,7 +78,7 @@ function forrows(fun::F, kr, par::ParCtx) where {F}
         j = (jk - 1) % b.ny + 1
         k = kv[(jk-1)÷b.ny+1]
         @inbounds for i in 1:b.nx
-            fun(i, j, k)
+            @inline fun(i, j, k)          # inlined: a call can be compiled with boxed arguments (see the note above)
         end
     end
     return nothing
